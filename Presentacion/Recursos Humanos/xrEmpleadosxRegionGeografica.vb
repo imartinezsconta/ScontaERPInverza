@@ -1,0 +1,3 @@
+﻿Public Class xrEmpleadosxRegionGeografica
+
+End Class

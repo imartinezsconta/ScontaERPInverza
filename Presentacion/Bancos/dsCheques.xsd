@@ -1,0 +1,114 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="dsCheques" targetNamespace="http://tempuri.org/dsCheques.xsd" xmlns:mstns="http://tempuri.org/dsCheques.xsd" xmlns="http://tempuri.org/dsCheques.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="MySettings" AppSettingsPropertyName="Inv_ZavalaConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="Inv_ZavalaConnectionString (MySettings)" ParameterPrefix="@" PropertyReference="ApplicationSettings.CentinelaME.My.MySettings.GlobalReference.Default.Inv_ZavalaConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="vChequesTableAdapter" GeneratorDataComponentClassName="vChequesTableAdapter" Name="vCheques" UserDataComponentName="vChequesTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="Inv_ZavalaConnectionString (MySettings)" DbObjectName="[Inv-Zavala].dbo.vCheques" DbObjectType="View" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="false">
+                    <CommandText>SELECT IdDocumento, [No de Documento], Beneficiario, Fecha, [Concepto de], MontoC$, MontoU$, TC, [Monto en Letras], CuentaContable, NombreCuenta, DebeC$, DebeU$, HaberC$, HaberU$ FROM dbo.vCheques</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="IdDocumento" DataSetColumn="IdDocumento" />
+              <Mapping SourceColumn="No de Documento" DataSetColumn="No de Documento" />
+              <Mapping SourceColumn="Beneficiario" DataSetColumn="Beneficiario" />
+              <Mapping SourceColumn="Fecha" DataSetColumn="Fecha" />
+              <Mapping SourceColumn="Concepto de" DataSetColumn="Concepto de" />
+              <Mapping SourceColumn="MontoC$" DataSetColumn="MontoC$" />
+              <Mapping SourceColumn="MontoU$" DataSetColumn="MontoU$" />
+              <Mapping SourceColumn="TC" DataSetColumn="TC" />
+              <Mapping SourceColumn="Monto en Letras" DataSetColumn="Monto en Letras" />
+              <Mapping SourceColumn="CuentaContable" DataSetColumn="CuentaContable" />
+              <Mapping SourceColumn="NombreCuenta" DataSetColumn="NombreCuenta" />
+              <Mapping SourceColumn="DebeC$" DataSetColumn="DebeC$" />
+              <Mapping SourceColumn="DebeU$" DataSetColumn="DebeU$" />
+              <Mapping SourceColumn="HaberC$" DataSetColumn="HaberC$" />
+              <Mapping SourceColumn="HaberU$" DataSetColumn="HaberU$" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="dsCheques" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="dsCheques" msprop:Generator_UserDSName="dsCheques">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="vCheques" msprop:Generator_TableClassName="vChequesDataTable" msprop:Generator_TableVarName="tablevCheques" msprop:Generator_TablePropName="vCheques" msprop:Generator_RowDeletingName="vChequesRowDeleting" msprop:Generator_RowChangingName="vChequesRowChanging" msprop:Generator_RowEvHandlerName="vChequesRowChangeEventHandler" msprop:Generator_RowDeletedName="vChequesRowDeleted" msprop:Generator_UserTableName="vCheques" msprop:Generator_RowChangedName="vChequesRowChanged" msprop:Generator_RowEvArgName="vChequesRowChangeEvent" msprop:Generator_RowClassName="vChequesRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="IdDocumento" msprop:Generator_ColumnVarNameInTable="columnIdDocumento" msprop:Generator_ColumnPropNameInRow="IdDocumento" msprop:Generator_ColumnPropNameInTable="IdDocumentoColumn" msprop:Generator_UserColumnName="IdDocumento">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="No_x0020_de_x0020_Documento" msprop:Generator_ColumnVarNameInTable="columnNo_de_Documento" msprop:Generator_ColumnPropNameInRow="No_de_Documento" msprop:Generator_ColumnPropNameInTable="No_de_DocumentoColumn" msprop:Generator_UserColumnName="No de Documento" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Beneficiario" msprop:Generator_ColumnVarNameInTable="columnBeneficiario" msprop:Generator_ColumnPropNameInRow="Beneficiario" msprop:Generator_ColumnPropNameInTable="BeneficiarioColumn" msprop:Generator_UserColumnName="Beneficiario" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="250" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Fecha" msprop:Generator_ColumnVarNameInTable="columnFecha" msprop:Generator_ColumnPropNameInRow="Fecha" msprop:Generator_ColumnPropNameInTable="FechaColumn" msprop:Generator_UserColumnName="Fecha" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="Concepto_x0020_de" msprop:Generator_ColumnVarNameInTable="columnConcepto_de" msprop:Generator_ColumnPropNameInRow="Concepto_de" msprop:Generator_ColumnPropNameInTable="Concepto_deColumn" msprop:Generator_UserColumnName="Concepto de" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="250" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="MontoC_x0024_" msprop:Generator_ColumnVarNameInTable="_columnMontoC_" msprop:Generator_ColumnPropNameInRow="_MontoC_" msprop:Generator_ColumnPropNameInTable="_MontoC_Column" msprop:Generator_UserColumnName="MontoC$" type="xs:decimal" minOccurs="0" />
+              <xs:element name="MontoU_x0024_" msprop:Generator_ColumnVarNameInTable="_columnMontoU_" msprop:Generator_ColumnPropNameInRow="_MontoU_" msprop:Generator_ColumnPropNameInTable="_MontoU_Column" msprop:Generator_UserColumnName="MontoU$" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TC" msprop:Generator_ColumnVarNameInTable="columnTC" msprop:Generator_ColumnPropNameInRow="TC" msprop:Generator_ColumnPropNameInTable="TCColumn" msprop:Generator_UserColumnName="TC" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Monto_x0020_en_x0020_Letras" msprop:Generator_ColumnVarNameInTable="columnMonto_en_Letras" msprop:Generator_ColumnPropNameInRow="Monto_en_Letras" msprop:Generator_ColumnPropNameInTable="Monto_en_LetrasColumn" msprop:Generator_UserColumnName="Monto en Letras" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="CuentaContable" msprop:Generator_ColumnVarNameInTable="columnCuentaContable" msprop:Generator_ColumnPropNameInRow="CuentaContable" msprop:Generator_ColumnPropNameInTable="CuentaContableColumn" msprop:Generator_UserColumnName="CuentaContable">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="NombreCuenta" msprop:Generator_ColumnVarNameInTable="columnNombreCuenta" msprop:Generator_ColumnPropNameInRow="NombreCuenta" msprop:Generator_ColumnPropNameInTable="NombreCuentaColumn" msprop:Generator_UserColumnName="NombreCuenta" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="DebeC_x0024_" msprop:Generator_ColumnVarNameInTable="_columnDebeC_" msprop:Generator_ColumnPropNameInRow="_DebeC_" msprop:Generator_ColumnPropNameInTable="_DebeC_Column" msprop:Generator_UserColumnName="DebeC$" type="xs:decimal" minOccurs="0" />
+              <xs:element name="DebeU_x0024_" msprop:Generator_ColumnVarNameInTable="_columnDebeU_" msprop:Generator_ColumnPropNameInRow="_DebeU_" msprop:Generator_ColumnPropNameInTable="_DebeU_Column" msprop:Generator_UserColumnName="DebeU$" type="xs:decimal" minOccurs="0" />
+              <xs:element name="HaberC_x0024_" msprop:Generator_ColumnVarNameInTable="_columnHaberC_" msprop:Generator_ColumnPropNameInRow="_HaberC_" msprop:Generator_ColumnPropNameInTable="_HaberC_Column" msprop:Generator_UserColumnName="HaberC$" type="xs:decimal" minOccurs="0" />
+              <xs:element name="HaberU_x0024_" msprop:Generator_ColumnVarNameInTable="_columnHaberU_" msprop:Generator_ColumnPropNameInRow="_HaberU_" msprop:Generator_ColumnPropNameInTable="_HaberU_Column" msprop:Generator_UserColumnName="HaberU$" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,323 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{4BF509A5-68EC-4728-B444-E9416D95C54D}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>Negocio</RootNamespace>
+    <AssemblyName>Negocio</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <MyType>Windows</MyType>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionCompare>Binary</OptionCompare>
+    <OptionStrict>Off</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <TargetFrameworkProfile />
+    <PublishUrl>publicar\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>Negocio.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022,42353,42354,42355</NoWarn>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>Negocio.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022,42353,42354,42355</NoWarn>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="DevExpress.XtraEditors.v25.1, Version=25.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Activo Fijo\nafAsignacion.vb" />
+    <Compile Include="Activo Fijo\nafBajas.vb" />
+    <Compile Include="Activo Fijo\nafClasificacion.vb" />
+    <Compile Include="Activo Fijo\nActivoFijo.vb" />
+    <Compile Include="Activo Fijo\nafTraslado.vb" />
+    <Compile Include="Almacen\nBodegas.vb" />
+    <Compile Include="Almacen\nCatalogoMarcas.vb" />
+    <Compile Include="Almacen\nCatTipoGastosPoliza.vb" />
+    <Compile Include="Almacen\nciMLiquidacionPoliza.vb" />
+    <Compile Include="Almacen\nDetalleGastosPoliza.vb" />
+    <Compile Include="Almacen\nEntradas.vb" />
+    <Compile Include="Almacen\nEquipos.vb" />
+    <Compile Include="Almacen\nEquiposProductos.vb" />
+    <Compile Include="Almacen\nEquiposProductosCombo.vb" />
+    <Compile Include="Almacen\nInventarioFisico.vb" />
+    <Compile Include="Caja Chica\nfaEncargado.vb" />
+    <Compile Include="Caja\ncaArqueoCajaDocumentosCordobas.vb" />
+    <Compile Include="Caja\ncaArqueoCajaDocumentosDolares.vb" />
+    <Compile Include="Caja\ncaCajasxUsuario.vb" />
+    <Compile Include="Caja\ncaROCConversionMoneda.vb" />
+    <Compile Include="Caja\ncaROCDetalleFormaPago.vb" />
+    <Compile Include="Caja\ncaROCPagos.vb" />
+    <Compile Include="Caja\nfaClienteSoportes.vb" />
+    <Compile Include="Caja\ncaSalidaCajaBanco.vb" />
+    <Compile Include="Contabilidad\nCentrosCostos.vb" />
+    <Compile Include="CuentasxPagar\ncaTipoROCLocal.vb" />
+    <Compile Include="CuentasxPagar\nfaConfiguracionCxP.vb" />
+    <Compile Include="CuentasxPagar\nTipoProveedor.vb" />
+    <Compile Include="Bancos\nConfiguraReporteCK.vb" />
+    <Compile Include="Bancos\nBeneficiariosBanco.vb" />
+    <Compile Include="Bancos\nConciliacion.vb" />
+    <Compile Include="Bancos\nTipoDocumentosBancarios.vb" />
+    <Compile Include="Caja\ncaFormasPago.vb" />
+    <Compile Include="Facturacion\nfaClasificacionClientes.vb" />
+    <Compile Include="Facturacion\nfaClientesPS.vb" />
+    <Compile Include="Bancos\nbcCheques.vb" />
+    <Compile Include="Caja\ncaPlantillaROC.vb" />
+    <Compile Include="Facturacion\nfaColaboradorComisionCartera.vb" />
+    <Compile Include="Facturacion\nfaComisionAuxiliar.vb" />
+    <Compile Include="Facturacion\nfaComisionVendedor.vb" />
+    <Compile Include="Facturacion\nfaConfiguracionCxC.vb" />
+    <Compile Include="Facturacion\nCotizacion.vb" />
+    <Compile Include="Facturacion\nfaFacturasDetalleFormaPago.vb" />
+    <Compile Include="Facturacion\nfaGrado.vb" />
+    <Compile Include="Facturacion\nfaLimiteCredito.vb" />
+    <Compile Include="Facturacion\nfaNivelAcademico.vb" />
+    <Compile Include="Facturacion\nfaPlantillaClientes.vb" />
+    <Compile Include="Bancos\nbcChequesElementos.vb" />
+    <Compile Include="Facturacion\ncaPlantillaROCElementos.vb" />
+    <Compile Include="Facturacion\nfaPlantillaElementosClientes.vb" />
+    <Compile Include="Bancos\nbChequesSeccion.vb" />
+    <Compile Include="Caja\ncaPlantillaROCSeccion.vb" />
+    <Compile Include="Facturacion\nfaPlantillaNC.vb" />
+    <Compile Include="Facturacion\nfaPlantillaNCElementos.vb" />
+    <Compile Include="Facturacion\nfaPlantillaNCSeccion.vb" />
+    <Compile Include="Facturacion\nfaPlantillaSeccionClientes.vb" />
+    <Compile Include="Facturacion\nfaPuntoVenta.vb" />
+    <Compile Include="Caja\ncaRetencionIndependiente.vb" />
+    <Compile Include="Caja\ncaROC.vb" />
+    <Compile Include="Caja\ncaROCRetenciones.vb" />
+    <Compile Include="Caja\ncaROCSoportes.vb" />
+    <Compile Include="CuentasxPagar\nCompras.vb" />
+    <Compile Include="CuentasxPagar\ncpTipoNC.vb" />
+    <Compile Include="CuentasxPagar\nfaComprasSoportes.vb" />
+    <Compile Include="CuentasxPagar\nfaRetenciones.vb" />
+    <Compile Include="Facturacion\nFacturas.vb" />
+    <Compile Include="Almacen\nFamilias.vb" />
+    <Compile Include="Almacen\nHojadeTrabajo.vb" />
+    <Compile Include="Facturacion\nfaDescuentos.vb" />
+    <Compile Include="Facturacion\nfaProyectos.vb" />
+    <Compile Include="Facturacion\nfaCatalogoSoporteClientes.vb" />
+    <Compile Include="Facturacion\nfaTipoFactura.vb" />
+    <Compile Include="Facturacion\nfaTipoNC.vb" />
+    <Compile Include="Facturacion\nfaTipoND.vb" />
+    <Compile Include="Facturacion\nfaVendedores.vb" />
+    <Compile Include="Facturacion\nfaZonaGeografica.vb" />
+    <Compile Include="Facturacion\nfa_AuxiliaresVendedor.vb" />
+    <Compile Include="Facturacion\nfa_VendedoresMetas.vb" />
+    <Compile Include="Facturacion\nProveedores.vb" />
+    <Compile Include="Almacen\nSalidas.vb" />
+    <Compile Include="Almacen\nSolicitudes.vb" />
+    <Compile Include="Almacen\nTraslados.vb" />
+    <Compile Include="Bancos\nBancos.vb" />
+    <Compile Include="Bancos\nDocumentosBancos.vb" />
+    <Compile Include="Caja\ncaCajas.vb" />
+    <Compile Include="Caja\ncaEgresos.vb" />
+    <Compile Include="Caja\ncaIngresos.vb" />
+    <Compile Include="Caja\ncaTipoEgreso.vb" />
+    <Compile Include="Caja\ncaTipoIngreso.vb" />
+    <Compile Include="Facturacion\nfaFacturas.vb" />
+    <Compile Include="Facturacion\nfaPagoFactura.vb" />
+    <Compile Include="Facturacion\nfaServicios.vb" />
+    <Compile Include="Facturacion\nfaClientes.vb" />
+    <Compile Include="Generales\nClientesApp.vb" />
+    <Compile Include="Generales\nConexionBD.vb" />
+    <Compile Include="Generales\nmseRetenciones.vb" />
+    <Compile Include="Generales\nmseTipoCuentaContable.vb" />
+    <Compile Include="Generales\nmseTipoNovedad.vb" />
+    <Compile Include="Recursos Humanos\ndhColaboradorPrestamoCancelacionManual.vb" />
+    <Compile Include="Recursos Humanos\ndhFormatoPlanilla.vb" />
+    <Compile Include="Recursos Humanos\ndhFormatoPlanillaElementos.vb" />
+    <Compile Include="Recursos Humanos\ndhFormatoPlanillaSeccion.vb" />
+    <Compile Include="Recursos Humanos\ndhHojaNoAccidentes.vb" />
+    <Compile Include="Recursos Humanos\ndhTipoContrato.vb" />
+    <Compile Include="Recursos Humanos\N_ColaboradorDeducciones.vb" />
+    <Compile Include="Recursos Humanos\N_ColaboradorIngresos.vb" />
+    <Compile Include="Recursos Humanos\N_ColaboradorLiquidacion.vb" />
+    <Compile Include="Recursos Humanos\N_ColaboradorSoportes.vb" />
+    <Compile Include="Recursos Humanos\nfaClientesContrato.vb" />
+    <Compile Include="Recursos Humanos\N_DepartamentosRubrosProvision.vb" />
+    <Compile Include="Recursos Humanos\N_NominasINSS.vb" />
+    <Compile Include="Recursos Humanos\N_RubrosProvision.vb" />
+    <Compile Include="Recursos Humanos\N_TiposPrestamo.vb" />
+    <Compile Include="Seguridad\nmseFirmas.vb" />
+    <Compile Include="Seguridad\nmsePlantilla.vb" />
+    <Compile Include="Seguridad\nmsePlantillaElementos.vb" />
+    <Compile Include="Seguridad\nmsePlantillaSeccion.vb" />
+    <Compile Include="Seguridad\nReporte.vb" />
+    <Compile Include="Seguridad\nReporteArchivos.vb" />
+    <Compile Include="Seguridad\nUsuarios.vb" />
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="Contabilidad\nAsientos.vb" />
+    <Compile Include="Contabilidad\nAsientoSoportes.vb" />
+    <Compile Include="Contabilidad\nCatalogoContable.vb" />
+    <Compile Include="Contabilidad\nConfiguracion.vb" />
+    <Compile Include="Contabilidad\nDocumentos.vb" />
+    <Compile Include="Generales\nEmpresas.vb" />
+    <Compile Include="Generales\nFuncionesGenerales.vb" />
+    <Compile Include="Contabilidad\nPeriodoFiscal.vb" />
+    <Compile Include="Contabilidad\nTasaCambio.vb" />
+    <Compile Include="Contabilidad\nTipoAsiento.vb" />
+    <Compile Include="Generales\N_FuncionesGenerales.vb" />
+    <Compile Include="Recursos Humanos\N_AccionesPersonal.vb" />
+    <Compile Include="Recursos Humanos\N_Bancos.vb" />
+    <Compile Include="Recursos Humanos\N_Colaborador.vb" />
+    <Compile Include="Recursos Humanos\N_ColaboradorAcademicos.vb" />
+    <Compile Include="Recursos Humanos\N_ColaboradorAccidentes.vb" />
+    <Compile Include="Recursos Humanos\N_ColaboradorAFiscal.vb" />
+    <Compile Include="Recursos Humanos\N_ColaboradorAguinaldo.vb" />
+    <Compile Include="Recursos Humanos\N_ColaboradorCH.vb" />
+    <Compile Include="Recursos Humanos\N_ColaboradorFamiliares.vb" />
+    <Compile Include="Recursos Humanos\N_ColaboradorMes.vb" />
+    <Compile Include="Recursos Humanos\N_ColaboradorMVacaciones.vb" />
+    <Compile Include="Recursos Humanos\N_ColaboradorNDeducciones.vb" />
+    <Compile Include="Recursos Humanos\N_ColaboradorNIngresos.vb" />
+    <Compile Include="Recursos Humanos\N_ColaboradorNominaNeto.vb" />
+    <Compile Include="Recursos Humanos\N_ColaboradorPPagos.vb" />
+    <Compile Include="Recursos Humanos\N_ColaboradorPrestamo.vb" />
+    <Compile Include="Recursos Humanos\N_Contrato.vb" />
+    <Compile Include="Recursos Humanos\N_Deducciones.vb" />
+    <Compile Include="Recursos Humanos\N_Departamento.vb" />
+    <Compile Include="Recursos Humanos\N_EstadoColaborador.vb" />
+    <Compile Include="Recursos Humanos\N_Horario.vb" />
+    <Compile Include="Recursos Humanos\N_Ingresos.vb" />
+    <Compile Include="Recursos Humanos\N_Liquidacion.vb" />
+    <Compile Include="Recursos Humanos\N_LiquidacionDeducciones.vb" />
+    <Compile Include="Recursos Humanos\N_NivelAcademico.vb" />
+    <Compile Include="Recursos Humanos\N_Nomina.vb" />
+    <Compile Include="Recursos Humanos\N_NominaHistorico.vb" />
+    <Compile Include="Recursos Humanos\N_Ocupacion.vb" />
+    <Compile Include="Recursos Humanos\N_PagarRetA.vb" />
+    <Compile Include="Recursos Humanos\N_Puesto.vb" />
+    <Compile Include="Recursos Humanos\N_TipoAccidente.vb" />
+    <Compile Include="Recursos Humanos\N_TipoAccionPersonal.vb" />
+    <Compile Include="Recursos Humanos\N_TipoAusencia.vb" />
+    <Compile Include="Recursos Humanos\N_ValoresIR.vb" />
+    <Compile Include="Seguridad\nModulos.vb" />
+    <Compile Include="Seguridad\nOpciones.vb" />
+    <Compile Include="Seguridad\nOpcionesxRol.vb" />
+    <Compile Include="Seguridad\nUsuariosxRol.vb" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Datos\Datos.vbproj">
+      <Project>{869461A7-29A5-47D6-9B87-D1507A12915D}</Project>
+      <Name>Datos</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Entidades\Entidades.vbproj">
+      <Project>{06D62A1E-7B14-487E-8714-EA4E912E285C}</Project>
+      <Name>Entidades</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

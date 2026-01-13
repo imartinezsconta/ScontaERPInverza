@@ -1,0 +1,3 @@
+﻿Public Class xrControlVacacionesGlobales
+
+End Class

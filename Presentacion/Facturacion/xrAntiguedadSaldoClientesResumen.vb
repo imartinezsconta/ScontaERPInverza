@@ -1,0 +1,3 @@
+﻿Public Class xrAntiguedadSaldoClientesResumen
+
+End Class

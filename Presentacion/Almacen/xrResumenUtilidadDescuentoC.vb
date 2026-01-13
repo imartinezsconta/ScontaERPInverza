@@ -1,0 +1,3 @@
+﻿Public Class xrResumenUtilidadDescuentoC
+
+End Class

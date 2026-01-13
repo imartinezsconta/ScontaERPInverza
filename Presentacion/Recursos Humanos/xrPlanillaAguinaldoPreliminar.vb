@@ -1,0 +1,3 @@
+﻿Public Class xrPlanillaAguinaldoPreliminar
+
+End Class

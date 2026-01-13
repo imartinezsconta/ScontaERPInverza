@@ -1,0 +1,3 @@
+﻿Public Class xrUtilidadxProductoxFecha
+
+End Class

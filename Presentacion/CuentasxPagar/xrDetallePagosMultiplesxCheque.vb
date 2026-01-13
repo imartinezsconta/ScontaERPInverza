@@ -1,0 +1,3 @@
+﻿Public Class xrDetallePagosMultiplesxCheque
+
+End Class

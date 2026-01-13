@@ -1,0 +1,3 @@
+﻿Public Class xrAntiguedadSaldoProveedores
+
+End Class

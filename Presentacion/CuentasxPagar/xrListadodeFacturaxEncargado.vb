@@ -1,0 +1,3 @@
+﻿Public Class xrListadodeFacturaxEncargado
+
+End Class

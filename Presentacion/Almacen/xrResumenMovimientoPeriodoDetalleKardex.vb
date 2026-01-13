@@ -1,0 +1,3 @@
+﻿Public Class xrResumenMovimientoPeriodoDetalleKardex
+
+End Class

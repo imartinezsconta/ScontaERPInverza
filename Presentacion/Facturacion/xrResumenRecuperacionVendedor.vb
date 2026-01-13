@@ -1,0 +1,3 @@
+﻿Public Class xrResumenRecuperacionVendedor
+
+End Class

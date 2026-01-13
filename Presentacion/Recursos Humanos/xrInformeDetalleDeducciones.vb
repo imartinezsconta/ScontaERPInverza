@@ -1,0 +1,3 @@
+﻿Public Class xrInformeDetalleDeducciones
+
+End Class

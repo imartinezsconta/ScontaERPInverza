@@ -1,0 +1,2 @@
+﻿Public Class xrAsientosAutorizados
+End Class

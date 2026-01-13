@@ -1,0 +1,3 @@
+﻿Public Class xrDetallePagoxClientexFactura
+
+End Class

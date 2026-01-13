@@ -1,0 +1,3 @@
+﻿Public Class xrEstadoDeResultadoCCTodos
+
+End Class

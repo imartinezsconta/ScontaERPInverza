@@ -1,0 +1,3 @@
+﻿Public Class xrListadoIngresosEgresosBanco
+
+End Class

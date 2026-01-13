@@ -1,0 +1,3 @@
+﻿Public Class xrDetalleRetencionCliente
+
+End Class

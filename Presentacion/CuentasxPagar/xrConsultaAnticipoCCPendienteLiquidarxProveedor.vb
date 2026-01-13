@@ -1,0 +1,3 @@
+﻿Public Class xrConsultaAnticipoCCPendienteLiquidarxProveedor
+
+End Class

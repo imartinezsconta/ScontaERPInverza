@@ -1,0 +1,3 @@
+﻿Public Class xrConstanciaEmpleadoActivo
+
+End Class

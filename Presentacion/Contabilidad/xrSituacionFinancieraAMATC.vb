@@ -1,0 +1,3 @@
+﻿Public Class xrSituacionFinancieraAMATC
+
+End Class

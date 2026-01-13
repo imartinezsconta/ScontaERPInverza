@@ -1,0 +1,3 @@
+﻿Public Class xrResumenMovimientoPeriodoDetalle
+
+End Class

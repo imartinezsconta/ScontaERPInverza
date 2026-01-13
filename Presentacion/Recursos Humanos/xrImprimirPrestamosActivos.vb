@@ -1,0 +1,3 @@
+﻿Public Class xrImprimirPrestamosActivos
+
+End Class

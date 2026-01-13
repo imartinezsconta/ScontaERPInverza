@@ -1,0 +1,3 @@
+﻿Public Class xrReporteColaboradoresInactivos
+
+End Class

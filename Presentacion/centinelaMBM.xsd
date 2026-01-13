@@ -1,0 +1,804 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="CentinelaMBM" targetNamespace="http://tempuri.org/CentinelaMBM.xsd" xmlns:mstns="http://tempuri.org/CentinelaMBM.xsd" xmlns="http://tempuri.org/CentinelaMBM.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="MySettings" AppSettingsPropertyName="CentinelaOmen" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="CentinelaOmen (MySettings)" ParameterPrefix="@" PropertyReference="ApplicationSettings.CentinelaME.My.MySettings.GlobalReference.Default.CentinelaOmen" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="costoXfacturaTableAdapter" GeneratorDataComponentClassName="costoXfacturaTableAdapter" Name="costoXfactura" UserDataComponentName="costoXfacturaTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="CentinelaOmen (MySettings)" DbObjectName="SELECT *, (SELECT [dbo].[fCostoPromedioxEmpresaxBodega](37,'2021/01/15',1,id)) AS costo, (SELECT ValorOficial FROM [dbo].[cTasaCambio] WHERE Fecha = '2021/01/15') AS tasaOficial FROM [dbo].[fExistenciaInventarioAFecha](37,'2021/01/15',1,'','','')" DbObjectType="Unknown" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>select *, 
+	case when tt.[Moneda Factura] = 'No definido' then 0.00000
+		when tt.[Moneda Factura] = 'Dolares' then cast((costo/tasaOficial) as [numeric](18, 4))
+		else costo
+	end as costoReporte,
+	case when tt.[Moneda Factura] = 'No definido' then 0.00000
+		when tt.[Moneda Factura] = 'Dolares' then tt.[Total Dólar]
+		else tt.[Total Córdoba]
+	end as totalFactura
+from
+(
+	SELECT *, 
+		(SELECT [dbo].[fCostoPromedioxEmpresaxBodega](37,'2021/01/15',1,id)) as costo,
+		(select ValorOficial from [dbo].[cTasaCambio] where Fecha = '2021/01/15') as tasaOficial	
+	FROM [dbo].[fExistenciaInventarioAFecha](37,'2021/01/15',1,'','','')
+) tt</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="IdBodega" DataSetColumn="IdBodega" />
+              <Mapping SourceColumn="Bodega" DataSetColumn="Bodega" />
+              <Mapping SourceColumn="IdGrupo" DataSetColumn="IdGrupo" />
+              <Mapping SourceColumn="Grupo" DataSetColumn="Grupo" />
+              <Mapping SourceColumn="IdSubGrupo" DataSetColumn="IdSubGrupo" />
+              <Mapping SourceColumn="SubGrupo" DataSetColumn="SubGrupo" />
+              <Mapping SourceColumn="Id" DataSetColumn="Id" />
+              <Mapping SourceColumn="Codigo Alterno" DataSetColumn="Codigo Alterno" />
+              <Mapping SourceColumn="Nivel" DataSetColumn="Nivel" />
+              <Mapping SourceColumn="Nombre Producto" DataSetColumn="Nombre Producto" />
+              <Mapping SourceColumn="Unidad Medida" DataSetColumn="Unidad Medida" />
+              <Mapping SourceColumn="IdMarca" DataSetColumn="IdMarca" />
+              <Mapping SourceColumn="Marca" DataSetColumn="Marca" />
+              <Mapping SourceColumn="Codigo SAC" DataSetColumn="Codigo SAC" />
+              <Mapping SourceColumn="Entradas" DataSetColumn="Entradas" />
+              <Mapping SourceColumn="Salidas" DataSetColumn="Salidas" />
+              <Mapping SourceColumn="TrasladosMas" DataSetColumn="TrasladosMas" />
+              <Mapping SourceColumn="TrasladosMen" DataSetColumn="TrasladosMen" />
+              <Mapping SourceColumn="Ventas" DataSetColumn="Ventas" />
+              <Mapping SourceColumn="Existencia" DataSetColumn="Existencia" />
+              <Mapping SourceColumn="Total Córdoba" DataSetColumn="Total Córdoba" />
+              <Mapping SourceColumn="Total Dólar" DataSetColumn="Total Dólar" />
+              <Mapping SourceColumn="Moneda Factura" DataSetColumn="Moneda Factura" />
+              <Mapping SourceColumn="costo" DataSetColumn="costo" />
+              <Mapping SourceColumn="tasaOficial" DataSetColumn="tasaOficial" />
+              <Mapping SourceColumn="costoReporte" DataSetColumn="costoReporte" />
+              <Mapping SourceColumn="totalFactura" DataSetColumn="totalFactura" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="existenciaInventarioAFechaTableAdapter" GeneratorDataComponentClassName="existenciaInventarioAFechaTableAdapter" Name="existenciaInventarioAFecha" UserDataComponentName="existenciaInventarioAFechaTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="CentinelaOmen (MySettings)" DbObjectName="CentinelaMEDesa.dbo.fExistenciaInventarioAFecha" DbObjectType="Function" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>SELECT *	FROM [dbo].[fExistenciaInventarioAFecha](37,'2021/01/15',1,'','','')</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="IdBodega" DataSetColumn="IdBodega" />
+              <Mapping SourceColumn="Bodega" DataSetColumn="Bodega" />
+              <Mapping SourceColumn="IdGrupo" DataSetColumn="IdGrupo" />
+              <Mapping SourceColumn="Grupo" DataSetColumn="Grupo" />
+              <Mapping SourceColumn="IdSubGrupo" DataSetColumn="IdSubGrupo" />
+              <Mapping SourceColumn="SubGrupo" DataSetColumn="SubGrupo" />
+              <Mapping SourceColumn="Id" DataSetColumn="Id" />
+              <Mapping SourceColumn="Codigo Alterno" DataSetColumn="Codigo Alterno" />
+              <Mapping SourceColumn="Nivel" DataSetColumn="Nivel" />
+              <Mapping SourceColumn="Nombre Producto" DataSetColumn="Nombre Producto" />
+              <Mapping SourceColumn="Unidad Medida" DataSetColumn="Unidad Medida" />
+              <Mapping SourceColumn="IdMarca" DataSetColumn="IdMarca" />
+              <Mapping SourceColumn="Marca" DataSetColumn="Marca" />
+              <Mapping SourceColumn="Codigo SAC" DataSetColumn="Codigo SAC" />
+              <Mapping SourceColumn="Entradas" DataSetColumn="Entradas" />
+              <Mapping SourceColumn="Salidas" DataSetColumn="Salidas" />
+              <Mapping SourceColumn="TrasladosMas" DataSetColumn="TrasladosMas" />
+              <Mapping SourceColumn="TrasladosMen" DataSetColumn="TrasladosMen" />
+              <Mapping SourceColumn="Ventas" DataSetColumn="Ventas" />
+              <Mapping SourceColumn="Existencia" DataSetColumn="Existencia" />
+              <Mapping SourceColumn="Total Córdoba" DataSetColumn="Total Córdoba" />
+              <Mapping SourceColumn="Total Dólar" DataSetColumn="Total Dólar" />
+              <Mapping SourceColumn="Moneda Factura" DataSetColumn="Moneda Factura" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="resumenMovimientoTableAdapter" GeneratorDataComponentClassName="resumenMovimientoTableAdapter" Name="resumenMovimiento" UserDataComponentName="resumenMovimientoTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="CentinelaOmen (MySettings)" DbObjectName="CentinelaME.dbo.fExistenciaInventarioxRangoFecha" DbObjectType="Function" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="false" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>SELECT * FROM [dbo].[fExistenciaInventarioxRangoFecha](37,'2021/01/01','2021/02/01',0,'','','')</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="Linea" DataSetColumn="Linea" />
+              <Mapping SourceColumn="Nombre Linea" DataSetColumn="Nombre Linea" />
+              <Mapping SourceColumn="IdBodega" DataSetColumn="IdBodega" />
+              <Mapping SourceColumn="Bodega" DataSetColumn="Bodega" />
+              <Mapping SourceColumn="IdGrupo" DataSetColumn="IdGrupo" />
+              <Mapping SourceColumn="Grupo" DataSetColumn="Grupo" />
+              <Mapping SourceColumn="IdSubGrupo" DataSetColumn="IdSubGrupo" />
+              <Mapping SourceColumn="SubGrupo" DataSetColumn="SubGrupo" />
+              <Mapping SourceColumn="Id" DataSetColumn="Id" />
+              <Mapping SourceColumn="Codigo Alterno" DataSetColumn="Codigo Alterno" />
+              <Mapping SourceColumn="Nivel" DataSetColumn="Nivel" />
+              <Mapping SourceColumn="Nombre Producto" DataSetColumn="Nombre Producto" />
+              <Mapping SourceColumn="Unidad Medida" DataSetColumn="Unidad Medida" />
+              <Mapping SourceColumn="IdMarca" DataSetColumn="IdMarca" />
+              <Mapping SourceColumn="Marca" DataSetColumn="Marca" />
+              <Mapping SourceColumn="Codigo SAC" DataSetColumn="Codigo SAC" />
+              <Mapping SourceColumn="Saldo Inicial" DataSetColumn="Saldo Inicial" />
+              <Mapping SourceColumn="Entradas" DataSetColumn="Entradas" />
+              <Mapping SourceColumn="Salidas" DataSetColumn="Salidas" />
+              <Mapping SourceColumn="TrasladosMas" DataSetColumn="TrasladosMas" />
+              <Mapping SourceColumn="TrasladosMen" DataSetColumn="TrasladosMen" />
+              <Mapping SourceColumn="Ventas" DataSetColumn="Ventas" />
+              <Mapping SourceColumn="Existencia" DataSetColumn="Existencia" />
+              <Mapping SourceColumn="Saldo Valor Final" DataSetColumn="Saldo Valor Final" />
+              <Mapping SourceColumn="Costo Promedio" DataSetColumn="Costo Promedio" />
+              <Mapping SourceColumn="Total Córdoba" DataSetColumn="Total Córdoba" />
+              <Mapping SourceColumn="Total Dólar" DataSetColumn="Total Dólar" />
+              <Mapping SourceColumn="Moneda Factura" DataSetColumn="Moneda Factura" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="detalleDeMovimientoTableAdapter" GeneratorDataComponentClassName="detalleDeMovimientoTableAdapter" Name="detalleDeMovimiento" UserDataComponentName="detalleDeMovimientoTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="CentinelaOmen (MySettings)" DbObjectName="CentinelaME.dbo.fExistenciaInventarioxRangoFechaDetalleAcumulado" DbObjectType="Function" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="false" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>select *
+from [dbo].[fExistenciaInventarioxRangoFechaDetalleAcumulado](37,'2020/12/01','2020/12/31')</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="fecha" DataSetColumn="fecha" />
+              <Mapping SourceColumn="Linea" DataSetColumn="Linea" />
+              <Mapping SourceColumn="Nombre Linea" DataSetColumn="Nombre Linea" />
+              <Mapping SourceColumn="IdBodega" DataSetColumn="IdBodega" />
+              <Mapping SourceColumn="Bodega" DataSetColumn="Bodega" />
+              <Mapping SourceColumn="IdGrupo" DataSetColumn="IdGrupo" />
+              <Mapping SourceColumn="Grupo" DataSetColumn="Grupo" />
+              <Mapping SourceColumn="IdSubGrupo" DataSetColumn="IdSubGrupo" />
+              <Mapping SourceColumn="SubGrupo" DataSetColumn="SubGrupo" />
+              <Mapping SourceColumn="Id" DataSetColumn="Id" />
+              <Mapping SourceColumn="Codigo Alterno" DataSetColumn="Codigo Alterno" />
+              <Mapping SourceColumn="Nivel" DataSetColumn="Nivel" />
+              <Mapping SourceColumn="Nombre Producto" DataSetColumn="Nombre Producto" />
+              <Mapping SourceColumn="Unidad Medida" DataSetColumn="Unidad Medida" />
+              <Mapping SourceColumn="IdMarca" DataSetColumn="IdMarca" />
+              <Mapping SourceColumn="Marca" DataSetColumn="Marca" />
+              <Mapping SourceColumn="Codigo SAC" DataSetColumn="Codigo SAC" />
+              <Mapping SourceColumn="movimiento" DataSetColumn="movimiento" />
+              <Mapping SourceColumn="Saldo Inicial" DataSetColumn="Saldo Inicial" />
+              <Mapping SourceColumn="Entradas" DataSetColumn="Entradas" />
+              <Mapping SourceColumn="TrasladosMas" DataSetColumn="TrasladosMas" />
+              <Mapping SourceColumn="Salidas" DataSetColumn="Salidas" />
+              <Mapping SourceColumn="TrasladosMen" DataSetColumn="TrasladosMen" />
+              <Mapping SourceColumn="Ventas" DataSetColumn="Ventas" />
+              <Mapping SourceColumn="Existencia" DataSetColumn="Existencia" />
+              <Mapping SourceColumn="Saldo Valor Final" DataSetColumn="Saldo Valor Final" />
+              <Mapping SourceColumn="Costo Promedio" DataSetColumn="Costo Promedio" />
+              <Mapping SourceColumn="UnidadIngreso" DataSetColumn="UnidadIngreso" />
+              <Mapping SourceColumn="UnidadSalida" DataSetColumn="UnidadSalida" />
+              <Mapping SourceColumn="unidadSaldo" DataSetColumn="unidadSaldo" />
+              <Mapping SourceColumn="montoIngreso" DataSetColumn="montoIngreso" />
+              <Mapping SourceColumn="montoSalida" DataSetColumn="montoSalida" />
+              <Mapping SourceColumn="montoSaldo" DataSetColumn="montoSaldo" />
+              <Mapping SourceColumn="acumulado" DataSetColumn="acumulado" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="valuacionTableAdapter" GeneratorDataComponentClassName="valuacionTableAdapter" Name="valuacion" UserDataComponentName="valuacionTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="CentinelaOmen (MySettings)" DbObjectName="CentinelaME.dbo.fExistenciaInventarioAFecha" DbObjectType="Function" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="false" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>SELECT  *, 
+	(SELECT [dbo].[fCostoPromedioxEmpresaxBodega](37,'2021/02/01',idBodega,id)) as costo,
+	(Existencia*(SELECT [dbo].[fCostoPromedioxEmpresaxBodega](37,'2021/02/01',idBodega,id))) total
+FROM [dbo].[fExistenciaInventarioAFecha](37,'2021/02/01',0,'','','')
+where Existencia != 0</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="IdBodega" DataSetColumn="IdBodega" />
+              <Mapping SourceColumn="Bodega" DataSetColumn="Bodega" />
+              <Mapping SourceColumn="IdGrupo" DataSetColumn="IdGrupo" />
+              <Mapping SourceColumn="Grupo" DataSetColumn="Grupo" />
+              <Mapping SourceColumn="IdSubGrupo" DataSetColumn="IdSubGrupo" />
+              <Mapping SourceColumn="SubGrupo" DataSetColumn="SubGrupo" />
+              <Mapping SourceColumn="Id" DataSetColumn="Id" />
+              <Mapping SourceColumn="Codigo Alterno" DataSetColumn="Codigo Alterno" />
+              <Mapping SourceColumn="Nivel" DataSetColumn="Nivel" />
+              <Mapping SourceColumn="Nombre Producto" DataSetColumn="Nombre Producto" />
+              <Mapping SourceColumn="Unidad Medida" DataSetColumn="Unidad Medida" />
+              <Mapping SourceColumn="IdMarca" DataSetColumn="IdMarca" />
+              <Mapping SourceColumn="Marca" DataSetColumn="Marca" />
+              <Mapping SourceColumn="Codigo SAC" DataSetColumn="Codigo SAC" />
+              <Mapping SourceColumn="Entradas" DataSetColumn="Entradas" />
+              <Mapping SourceColumn="Salidas" DataSetColumn="Salidas" />
+              <Mapping SourceColumn="TrasladosMas" DataSetColumn="TrasladosMas" />
+              <Mapping SourceColumn="TrasladosMen" DataSetColumn="TrasladosMen" />
+              <Mapping SourceColumn="Ventas" DataSetColumn="Ventas" />
+              <Mapping SourceColumn="Existencia" DataSetColumn="Existencia" />
+              <Mapping SourceColumn="Total Córdoba" DataSetColumn="Total Córdoba" />
+              <Mapping SourceColumn="Total Dólar" DataSetColumn="Total Dólar" />
+              <Mapping SourceColumn="Moneda Factura" DataSetColumn="Moneda Factura" />
+              <Mapping SourceColumn="costo" DataSetColumn="costo" />
+              <Mapping SourceColumn="total" DataSetColumn="total" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="CentinelaMBM" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="True" msprop:Generator_DataSetName="CentinelaMBM" msprop:Generator_UserDSName="CentinelaMBM">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="costoXfactura" msprop:Generator_TableClassName="costoXfacturaDataTable" msprop:Generator_TableVarName="tablecostoXfactura" msprop:Generator_TablePropName="costoXfactura" msprop:Generator_RowDeletingName="costoXfacturaRowDeleting" msprop:Generator_RowChangingName="costoXfacturaRowChanging" msprop:Generator_RowEvHandlerName="costoXfacturaRowChangeEventHandler" msprop:Generator_RowDeletedName="costoXfacturaRowDeleted" msprop:Generator_UserTableName="costoXfactura" msprop:Generator_RowChangedName="costoXfacturaRowChanged" msprop:Generator_RowEvArgName="costoXfacturaRowChangeEvent" msprop:Generator_RowClassName="costoXfacturaRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="IdBodega" msprop:Generator_ColumnVarNameInTable="columnIdBodega" msprop:Generator_ColumnPropNameInRow="IdBodega" msprop:Generator_ColumnPropNameInTable="IdBodegaColumn" msprop:Generator_UserColumnName="IdBodega" type="xs:int" />
+              <xs:element name="Bodega" msprop:Generator_ColumnVarNameInTable="columnBodega" msprop:Generator_ColumnPropNameInRow="Bodega" msprop:Generator_ColumnPropNameInTable="BodegaColumn" msprop:Generator_UserColumnName="Bodega" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="IdGrupo" msprop:Generator_ColumnVarNameInTable="columnIdGrupo" msprop:Generator_ColumnPropNameInRow="IdGrupo" msprop:Generator_ColumnPropNameInTable="IdGrupoColumn" msprop:Generator_UserColumnName="IdGrupo" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Grupo" msprop:Generator_ColumnVarNameInTable="columnGrupo" msprop:Generator_ColumnPropNameInRow="Grupo" msprop:Generator_ColumnPropNameInTable="GrupoColumn" msprop:Generator_UserColumnName="Grupo" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="IdSubGrupo" msprop:Generator_ColumnVarNameInTable="columnIdSubGrupo" msprop:Generator_ColumnPropNameInRow="IdSubGrupo" msprop:Generator_ColumnPropNameInTable="IdSubGrupoColumn" msprop:Generator_UserColumnName="IdSubGrupo" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="6" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="SubGrupo" msprop:Generator_ColumnVarNameInTable="columnSubGrupo" msprop:Generator_ColumnPropNameInRow="SubGrupo" msprop:Generator_ColumnPropNameInTable="SubGrupoColumn" msprop:Generator_UserColumnName="SubGrupo" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Id" msprop:Generator_ColumnVarNameInTable="columnId" msprop:Generator_ColumnPropNameInRow="Id" msprop:Generator_ColumnPropNameInTable="IdColumn" msprop:Generator_UserColumnName="Id">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Codigo_x0020_Alterno" msprop:Generator_ColumnVarNameInTable="columnCodigo_Alterno" msprop:Generator_ColumnPropNameInRow="Codigo_Alterno" msprop:Generator_ColumnPropNameInTable="Codigo_AlternoColumn" msprop:Generator_UserColumnName="Codigo Alterno" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Nivel" msprop:Generator_ColumnVarNameInTable="columnNivel" msprop:Generator_ColumnPropNameInRow="Nivel" msprop:Generator_ColumnPropNameInTable="NivelColumn" msprop:Generator_UserColumnName="Nivel" type="xs:int" minOccurs="0" />
+              <xs:element name="Nombre_x0020_Producto" msprop:Generator_ColumnVarNameInTable="columnNombre_Producto" msprop:Generator_ColumnPropNameInRow="Nombre_Producto" msprop:Generator_ColumnPropNameInTable="Nombre_ProductoColumn" msprop:Generator_UserColumnName="Nombre Producto" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Unidad_x0020_Medida" msprop:Generator_ColumnVarNameInTable="columnUnidad_Medida" msprop:Generator_ColumnPropNameInRow="Unidad_Medida" msprop:Generator_ColumnPropNameInTable="Unidad_MedidaColumn" msprop:Generator_UserColumnName="Unidad Medida" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="IdMarca" msprop:Generator_ColumnVarNameInTable="columnIdMarca" msprop:Generator_ColumnPropNameInRow="IdMarca" msprop:Generator_ColumnPropNameInTable="IdMarcaColumn" msprop:Generator_UserColumnName="IdMarca" type="xs:int" minOccurs="0" />
+              <xs:element name="Marca" msprop:Generator_ColumnVarNameInTable="columnMarca" msprop:Generator_ColumnPropNameInRow="Marca" msprop:Generator_ColumnPropNameInTable="MarcaColumn" msprop:Generator_UserColumnName="Marca" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="200" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Codigo_x0020_SAC" msprop:Generator_ColumnVarNameInTable="columnCodigo_SAC" msprop:Generator_ColumnPropNameInRow="Codigo_SAC" msprop:Generator_ColumnPropNameInTable="Codigo_SACColumn" msprop:Generator_UserColumnName="Codigo SAC" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="200" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Entradas" msprop:Generator_ColumnVarNameInTable="columnEntradas" msprop:Generator_ColumnPropNameInRow="Entradas" msprop:Generator_ColumnPropNameInTable="EntradasColumn" msprop:Generator_UserColumnName="Entradas" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Salidas" msprop:Generator_ColumnVarNameInTable="columnSalidas" msprop:Generator_ColumnPropNameInRow="Salidas" msprop:Generator_ColumnPropNameInTable="SalidasColumn" msprop:Generator_UserColumnName="Salidas" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TrasladosMas" msprop:Generator_ColumnVarNameInTable="columnTrasladosMas" msprop:Generator_ColumnPropNameInRow="TrasladosMas" msprop:Generator_ColumnPropNameInTable="TrasladosMasColumn" msprop:Generator_UserColumnName="TrasladosMas" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TrasladosMen" msprop:Generator_ColumnVarNameInTable="columnTrasladosMen" msprop:Generator_ColumnPropNameInRow="TrasladosMen" msprop:Generator_ColumnPropNameInTable="TrasladosMenColumn" msprop:Generator_UserColumnName="TrasladosMen" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Ventas" msprop:Generator_ColumnVarNameInTable="columnVentas" msprop:Generator_ColumnPropNameInRow="Ventas" msprop:Generator_ColumnPropNameInTable="VentasColumn" msprop:Generator_UserColumnName="Ventas" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Existencia" msprop:Generator_ColumnVarNameInTable="columnExistencia" msprop:Generator_ColumnPropNameInRow="Existencia" msprop:Generator_ColumnPropNameInTable="ExistenciaColumn" msprop:Generator_UserColumnName="Existencia" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Total_x0020_Córdoba" msprop:Generator_ColumnVarNameInTable="columnTotal_Córdoba" msprop:Generator_ColumnPropNameInRow="Total_Córdoba" msprop:Generator_ColumnPropNameInTable="Total_CórdobaColumn" msprop:Generator_UserColumnName="Total Córdoba" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Total_x0020_Dólar" msprop:Generator_ColumnVarNameInTable="columnTotal_Dólar" msprop:Generator_ColumnPropNameInRow="Total_Dólar" msprop:Generator_ColumnPropNameInTable="Total_DólarColumn" msprop:Generator_UserColumnName="Total Dólar" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Moneda_x0020_Factura" msprop:Generator_ColumnVarNameInTable="columnMoneda_Factura" msprop:Generator_ColumnPropNameInRow="Moneda_Factura" msprop:Generator_ColumnPropNameInTable="Moneda_FacturaColumn" msprop:Generator_UserColumnName="Moneda Factura" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="costo" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columncosto" msprop:Generator_ColumnPropNameInRow="costo" msprop:Generator_ColumnPropNameInTable="costoColumn" msprop:Generator_UserColumnName="costo" type="xs:decimal" minOccurs="0" />
+              <xs:element name="tasaOficial" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columntasaOficial" msprop:Generator_ColumnPropNameInRow="tasaOficial" msprop:Generator_ColumnPropNameInTable="tasaOficialColumn" msprop:Generator_UserColumnName="tasaOficial" type="xs:decimal" minOccurs="0" />
+              <xs:element name="costoReporte" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columncostoReporte" msprop:Generator_ColumnPropNameInRow="costoReporte" msprop:Generator_ColumnPropNameInTable="costoReporteColumn" msprop:Generator_UserColumnName="costoReporte" type="xs:decimal" minOccurs="0" />
+              <xs:element name="totalFactura" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columntotalFactura" msprop:Generator_ColumnPropNameInRow="totalFactura" msprop:Generator_ColumnPropNameInTable="totalFacturaColumn" msprop:Generator_UserColumnName="totalFactura" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="existenciaInventarioAFecha" msprop:Generator_TableClassName="existenciaInventarioAFechaDataTable" msprop:Generator_TableVarName="tableexistenciaInventarioAFecha" msprop:Generator_RowChangedName="existenciaInventarioAFechaRowChanged" msprop:Generator_TablePropName="existenciaInventarioAFecha" msprop:Generator_RowDeletingName="existenciaInventarioAFechaRowDeleting" msprop:Generator_RowChangingName="existenciaInventarioAFechaRowChanging" msprop:Generator_RowEvHandlerName="existenciaInventarioAFechaRowChangeEventHandler" msprop:Generator_RowDeletedName="existenciaInventarioAFechaRowDeleted" msprop:Generator_RowClassName="existenciaInventarioAFechaRow" msprop:Generator_UserTableName="existenciaInventarioAFecha" msprop:Generator_RowEvArgName="existenciaInventarioAFechaRowChangeEvent">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="IdBodega" msprop:Generator_ColumnVarNameInTable="columnIdBodega" msprop:Generator_ColumnPropNameInRow="IdBodega" msprop:Generator_ColumnPropNameInTable="IdBodegaColumn" msprop:Generator_UserColumnName="IdBodega" type="xs:int" />
+              <xs:element name="Bodega" msprop:Generator_ColumnVarNameInTable="columnBodega" msprop:Generator_ColumnPropNameInRow="Bodega" msprop:Generator_ColumnPropNameInTable="BodegaColumn" msprop:Generator_UserColumnName="Bodega" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="IdGrupo" msprop:Generator_ColumnVarNameInTable="columnIdGrupo" msprop:Generator_ColumnPropNameInRow="IdGrupo" msprop:Generator_ColumnPropNameInTable="IdGrupoColumn" msprop:Generator_UserColumnName="IdGrupo" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Grupo" msprop:Generator_ColumnVarNameInTable="columnGrupo" msprop:Generator_ColumnPropNameInRow="Grupo" msprop:Generator_ColumnPropNameInTable="GrupoColumn" msprop:Generator_UserColumnName="Grupo" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="IdSubGrupo" msprop:Generator_ColumnVarNameInTable="columnIdSubGrupo" msprop:Generator_ColumnPropNameInRow="IdSubGrupo" msprop:Generator_ColumnPropNameInTable="IdSubGrupoColumn" msprop:Generator_UserColumnName="IdSubGrupo" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="6" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="SubGrupo" msprop:Generator_ColumnVarNameInTable="columnSubGrupo" msprop:Generator_ColumnPropNameInRow="SubGrupo" msprop:Generator_ColumnPropNameInTable="SubGrupoColumn" msprop:Generator_UserColumnName="SubGrupo" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Id" msprop:Generator_ColumnVarNameInTable="columnId" msprop:Generator_ColumnPropNameInRow="Id" msprop:Generator_ColumnPropNameInTable="IdColumn" msprop:Generator_UserColumnName="Id">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Codigo_x0020_Alterno" msprop:Generator_ColumnVarNameInTable="columnCodigo_Alterno" msprop:Generator_ColumnPropNameInRow="Codigo_Alterno" msprop:Generator_ColumnPropNameInTable="Codigo_AlternoColumn" msprop:Generator_UserColumnName="Codigo Alterno" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Nivel" msprop:Generator_ColumnVarNameInTable="columnNivel" msprop:Generator_ColumnPropNameInRow="Nivel" msprop:Generator_ColumnPropNameInTable="NivelColumn" msprop:Generator_UserColumnName="Nivel" type="xs:int" minOccurs="0" />
+              <xs:element name="Nombre_x0020_Producto" msprop:Generator_ColumnVarNameInTable="columnNombre_Producto" msprop:Generator_ColumnPropNameInRow="Nombre_Producto" msprop:Generator_ColumnPropNameInTable="Nombre_ProductoColumn" msprop:Generator_UserColumnName="Nombre Producto" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Unidad_x0020_Medida" msprop:Generator_ColumnVarNameInTable="columnUnidad_Medida" msprop:Generator_ColumnPropNameInRow="Unidad_Medida" msprop:Generator_ColumnPropNameInTable="Unidad_MedidaColumn" msprop:Generator_UserColumnName="Unidad Medida" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="IdMarca" msprop:Generator_ColumnVarNameInTable="columnIdMarca" msprop:Generator_ColumnPropNameInRow="IdMarca" msprop:Generator_ColumnPropNameInTable="IdMarcaColumn" msprop:Generator_UserColumnName="IdMarca" type="xs:int" minOccurs="0" />
+              <xs:element name="Marca" msprop:Generator_ColumnVarNameInTable="columnMarca" msprop:Generator_ColumnPropNameInRow="Marca" msprop:Generator_ColumnPropNameInTable="MarcaColumn" msprop:Generator_UserColumnName="Marca" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="200" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Codigo_x0020_SAC" msprop:Generator_ColumnVarNameInTable="columnCodigo_SAC" msprop:Generator_ColumnPropNameInRow="Codigo_SAC" msprop:Generator_ColumnPropNameInTable="Codigo_SACColumn" msprop:Generator_UserColumnName="Codigo SAC" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="200" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Entradas" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnEntradas" msprop:Generator_ColumnPropNameInRow="Entradas" msprop:Generator_ColumnPropNameInTable="EntradasColumn" msprop:Generator_UserColumnName="Entradas" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Salidas" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnSalidas" msprop:Generator_ColumnPropNameInRow="Salidas" msprop:Generator_ColumnPropNameInTable="SalidasColumn" msprop:Generator_UserColumnName="Salidas" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TrasladosMas" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnTrasladosMas" msprop:Generator_ColumnPropNameInRow="TrasladosMas" msprop:Generator_ColumnPropNameInTable="TrasladosMasColumn" msprop:Generator_UserColumnName="TrasladosMas" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TrasladosMen" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnTrasladosMen" msprop:Generator_ColumnPropNameInRow="TrasladosMen" msprop:Generator_ColumnPropNameInTable="TrasladosMenColumn" msprop:Generator_UserColumnName="TrasladosMen" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Ventas" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnVentas" msprop:Generator_ColumnPropNameInRow="Ventas" msprop:Generator_ColumnPropNameInTable="VentasColumn" msprop:Generator_UserColumnName="Ventas" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Existencia" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnExistencia" msprop:Generator_ColumnPropNameInRow="Existencia" msprop:Generator_ColumnPropNameInTable="ExistenciaColumn" msprop:Generator_UserColumnName="Existencia" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Total_x0020_Córdoba" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnTotal_Córdoba" msprop:Generator_ColumnPropNameInRow="Total_Córdoba" msprop:Generator_ColumnPropNameInTable="Total_CórdobaColumn" msprop:Generator_UserColumnName="Total Córdoba" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Total_x0020_Dólar" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnTotal_Dólar" msprop:Generator_ColumnPropNameInRow="Total_Dólar" msprop:Generator_ColumnPropNameInTable="Total_DólarColumn" msprop:Generator_UserColumnName="Total Dólar" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Moneda_x0020_Factura" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnMoneda_Factura" msprop:Generator_ColumnPropNameInRow="Moneda_Factura" msprop:Generator_ColumnPropNameInTable="Moneda_FacturaColumn" msprop:Generator_UserColumnName="Moneda Factura" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="resumenMovimiento" msprop:Generator_TableClassName="resumenMovimientoDataTable" msprop:Generator_TableVarName="tableresumenMovimiento" msprop:Generator_RowChangedName="resumenMovimientoRowChanged" msprop:Generator_TablePropName="resumenMovimiento" msprop:Generator_RowDeletingName="resumenMovimientoRowDeleting" msprop:Generator_RowChangingName="resumenMovimientoRowChanging" msprop:Generator_RowEvHandlerName="resumenMovimientoRowChangeEventHandler" msprop:Generator_RowDeletedName="resumenMovimientoRowDeleted" msprop:Generator_RowClassName="resumenMovimientoRow" msprop:Generator_UserTableName="resumenMovimiento" msprop:Generator_RowEvArgName="resumenMovimientoRowChangeEvent">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Linea" msprop:Generator_ColumnVarNameInTable="columnLinea" msprop:Generator_ColumnPropNameInRow="Linea" msprop:Generator_ColumnPropNameInTable="LineaColumn" msprop:Generator_UserColumnName="Linea" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Nombre_x0020_Linea" msprop:Generator_ColumnVarNameInTable="columnNombre_Linea" msprop:Generator_ColumnPropNameInRow="Nombre_Linea" msprop:Generator_ColumnPropNameInTable="Nombre_LineaColumn" msprop:Generator_UserColumnName="Nombre Linea" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="IdBodega" msprop:Generator_ColumnVarNameInTable="columnIdBodega" msprop:Generator_ColumnPropNameInRow="IdBodega" msprop:Generator_ColumnPropNameInTable="IdBodegaColumn" msprop:Generator_UserColumnName="IdBodega" type="xs:int" />
+              <xs:element name="Bodega" msprop:Generator_ColumnVarNameInTable="columnBodega" msprop:Generator_ColumnPropNameInRow="Bodega" msprop:Generator_ColumnPropNameInTable="BodegaColumn" msprop:Generator_UserColumnName="Bodega" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="IdGrupo" msprop:Generator_ColumnVarNameInTable="columnIdGrupo" msprop:Generator_ColumnPropNameInRow="IdGrupo" msprop:Generator_ColumnPropNameInTable="IdGrupoColumn" msprop:Generator_UserColumnName="IdGrupo" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Grupo" msprop:Generator_ColumnVarNameInTable="columnGrupo" msprop:Generator_ColumnPropNameInRow="Grupo" msprop:Generator_ColumnPropNameInTable="GrupoColumn" msprop:Generator_UserColumnName="Grupo" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="IdSubGrupo" msprop:Generator_ColumnVarNameInTable="columnIdSubGrupo" msprop:Generator_ColumnPropNameInRow="IdSubGrupo" msprop:Generator_ColumnPropNameInTable="IdSubGrupoColumn" msprop:Generator_UserColumnName="IdSubGrupo" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="6" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="SubGrupo" msprop:Generator_ColumnVarNameInTable="columnSubGrupo" msprop:Generator_ColumnPropNameInRow="SubGrupo" msprop:Generator_ColumnPropNameInTable="SubGrupoColumn" msprop:Generator_UserColumnName="SubGrupo" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Id" msprop:Generator_ColumnVarNameInTable="columnId" msprop:Generator_ColumnPropNameInRow="Id" msprop:Generator_ColumnPropNameInTable="IdColumn" msprop:Generator_UserColumnName="Id">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Codigo_x0020_Alterno" msprop:Generator_ColumnVarNameInTable="columnCodigo_Alterno" msprop:Generator_ColumnPropNameInRow="Codigo_Alterno" msprop:Generator_ColumnPropNameInTable="Codigo_AlternoColumn" msprop:Generator_UserColumnName="Codigo Alterno" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Nivel" msprop:Generator_ColumnVarNameInTable="columnNivel" msprop:Generator_ColumnPropNameInRow="Nivel" msprop:Generator_ColumnPropNameInTable="NivelColumn" msprop:Generator_UserColumnName="Nivel" type="xs:int" minOccurs="0" />
+              <xs:element name="Nombre_x0020_Producto" msprop:Generator_ColumnVarNameInTable="columnNombre_Producto" msprop:Generator_ColumnPropNameInRow="Nombre_Producto" msprop:Generator_ColumnPropNameInTable="Nombre_ProductoColumn" msprop:Generator_UserColumnName="Nombre Producto" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Unidad_x0020_Medida" msprop:Generator_ColumnVarNameInTable="columnUnidad_Medida" msprop:Generator_ColumnPropNameInRow="Unidad_Medida" msprop:Generator_ColumnPropNameInTable="Unidad_MedidaColumn" msprop:Generator_UserColumnName="Unidad Medida" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="IdMarca" msprop:Generator_ColumnVarNameInTable="columnIdMarca" msprop:Generator_ColumnPropNameInRow="IdMarca" msprop:Generator_ColumnPropNameInTable="IdMarcaColumn" msprop:Generator_UserColumnName="IdMarca" type="xs:int" minOccurs="0" />
+              <xs:element name="Marca" msprop:Generator_ColumnVarNameInTable="columnMarca" msprop:Generator_ColumnPropNameInRow="Marca" msprop:Generator_ColumnPropNameInTable="MarcaColumn" msprop:Generator_UserColumnName="Marca" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="200" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Codigo_x0020_SAC" msprop:Generator_ColumnVarNameInTable="columnCodigo_SAC" msprop:Generator_ColumnPropNameInRow="Codigo_SAC" msprop:Generator_ColumnPropNameInTable="Codigo_SACColumn" msprop:Generator_UserColumnName="Codigo SAC" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="200" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Saldo_x0020_Inicial" msprop:Generator_ColumnVarNameInTable="columnSaldo_Inicial" msprop:Generator_ColumnPropNameInRow="Saldo_Inicial" msprop:Generator_ColumnPropNameInTable="Saldo_InicialColumn" msprop:Generator_UserColumnName="Saldo Inicial" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Entradas" msprop:Generator_ColumnVarNameInTable="columnEntradas" msprop:Generator_ColumnPropNameInRow="Entradas" msprop:Generator_ColumnPropNameInTable="EntradasColumn" msprop:Generator_UserColumnName="Entradas" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Salidas" msprop:Generator_ColumnVarNameInTable="columnSalidas" msprop:Generator_ColumnPropNameInRow="Salidas" msprop:Generator_ColumnPropNameInTable="SalidasColumn" msprop:Generator_UserColumnName="Salidas" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TrasladosMas" msprop:Generator_ColumnVarNameInTable="columnTrasladosMas" msprop:Generator_ColumnPropNameInRow="TrasladosMas" msprop:Generator_ColumnPropNameInTable="TrasladosMasColumn" msprop:Generator_UserColumnName="TrasladosMas" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TrasladosMen" msprop:Generator_ColumnVarNameInTable="columnTrasladosMen" msprop:Generator_ColumnPropNameInRow="TrasladosMen" msprop:Generator_ColumnPropNameInTable="TrasladosMenColumn" msprop:Generator_UserColumnName="TrasladosMen" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Ventas" msprop:Generator_ColumnVarNameInTable="columnVentas" msprop:Generator_ColumnPropNameInRow="Ventas" msprop:Generator_ColumnPropNameInTable="VentasColumn" msprop:Generator_UserColumnName="Ventas" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Existencia" msprop:Generator_ColumnVarNameInTable="columnExistencia" msprop:Generator_ColumnPropNameInRow="Existencia" msprop:Generator_ColumnPropNameInTable="ExistenciaColumn" msprop:Generator_UserColumnName="Existencia" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Saldo_x0020_Valor_x0020_Final" msprop:Generator_ColumnVarNameInTable="columnSaldo_Valor_Final" msprop:Generator_ColumnPropNameInRow="Saldo_Valor_Final" msprop:Generator_ColumnPropNameInTable="Saldo_Valor_FinalColumn" msprop:Generator_UserColumnName="Saldo Valor Final" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Costo_x0020_Promedio" msprop:Generator_ColumnVarNameInTable="columnCosto_Promedio" msprop:Generator_ColumnPropNameInRow="Costo_Promedio" msprop:Generator_ColumnPropNameInTable="Costo_PromedioColumn" msprop:Generator_UserColumnName="Costo Promedio" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Total_x0020_Córdoba" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnTotal_Córdoba" msprop:Generator_ColumnPropNameInRow="Total_Córdoba" msprop:Generator_ColumnPropNameInTable="Total_CórdobaColumn" msprop:Generator_UserColumnName="Total Córdoba" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Total_x0020_Dólar" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnTotal_Dólar" msprop:Generator_ColumnPropNameInRow="Total_Dólar" msprop:Generator_ColumnPropNameInTable="Total_DólarColumn" msprop:Generator_UserColumnName="Total Dólar" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Moneda_x0020_Factura" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnMoneda_Factura" msprop:Generator_ColumnPropNameInRow="Moneda_Factura" msprop:Generator_ColumnPropNameInTable="Moneda_FacturaColumn" msprop:Generator_UserColumnName="Moneda Factura" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="detalleDeMovimiento" msprop:Generator_TableClassName="detalleDeMovimientoDataTable" msprop:Generator_TableVarName="tabledetalleDeMovimiento" msprop:Generator_TablePropName="detalleDeMovimiento" msprop:Generator_RowDeletingName="detalleDeMovimientoRowDeleting" msprop:Generator_RowChangingName="detalleDeMovimientoRowChanging" msprop:Generator_RowEvHandlerName="detalleDeMovimientoRowChangeEventHandler" msprop:Generator_RowDeletedName="detalleDeMovimientoRowDeleted" msprop:Generator_UserTableName="detalleDeMovimiento" msprop:Generator_RowChangedName="detalleDeMovimientoRowChanged" msprop:Generator_RowEvArgName="detalleDeMovimientoRowChangeEvent" msprop:Generator_RowClassName="detalleDeMovimientoRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="fecha" msprop:Generator_ColumnVarNameInTable="columnfecha" msprop:Generator_ColumnPropNameInRow="fecha" msprop:Generator_ColumnPropNameInTable="fechaColumn" msprop:Generator_UserColumnName="fecha" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="Linea" msprop:Generator_ColumnVarNameInTable="columnLinea" msprop:Generator_ColumnPropNameInRow="Linea" msprop:Generator_ColumnPropNameInTable="LineaColumn" msprop:Generator_UserColumnName="Linea" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Nombre_x0020_Linea" msprop:Generator_ColumnVarNameInTable="columnNombre_Linea" msprop:Generator_ColumnPropNameInRow="Nombre_Linea" msprop:Generator_ColumnPropNameInTable="Nombre_LineaColumn" msprop:Generator_UserColumnName="Nombre Linea" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="IdBodega" msprop:Generator_ColumnVarNameInTable="columnIdBodega" msprop:Generator_ColumnPropNameInRow="IdBodega" msprop:Generator_ColumnPropNameInTable="IdBodegaColumn" msprop:Generator_UserColumnName="IdBodega" type="xs:int" />
+              <xs:element name="Bodega" msprop:Generator_ColumnVarNameInTable="columnBodega" msprop:Generator_ColumnPropNameInRow="Bodega" msprop:Generator_ColumnPropNameInTable="BodegaColumn" msprop:Generator_UserColumnName="Bodega" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="IdGrupo" msprop:Generator_ColumnVarNameInTable="columnIdGrupo" msprop:Generator_ColumnPropNameInRow="IdGrupo" msprop:Generator_ColumnPropNameInTable="IdGrupoColumn" msprop:Generator_UserColumnName="IdGrupo" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Grupo" msprop:Generator_ColumnVarNameInTable="columnGrupo" msprop:Generator_ColumnPropNameInRow="Grupo" msprop:Generator_ColumnPropNameInTable="GrupoColumn" msprop:Generator_UserColumnName="Grupo" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="IdSubGrupo" msprop:Generator_ColumnVarNameInTable="columnIdSubGrupo" msprop:Generator_ColumnPropNameInRow="IdSubGrupo" msprop:Generator_ColumnPropNameInTable="IdSubGrupoColumn" msprop:Generator_UserColumnName="IdSubGrupo" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="6" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="SubGrupo" msprop:Generator_ColumnVarNameInTable="columnSubGrupo" msprop:Generator_ColumnPropNameInRow="SubGrupo" msprop:Generator_ColumnPropNameInTable="SubGrupoColumn" msprop:Generator_UserColumnName="SubGrupo" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Id" msprop:Generator_ColumnVarNameInTable="columnId" msprop:Generator_ColumnPropNameInRow="Id" msprop:Generator_ColumnPropNameInTable="IdColumn" msprop:Generator_UserColumnName="Id">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Codigo_x0020_Alterno" msprop:Generator_ColumnVarNameInTable="columnCodigo_Alterno" msprop:Generator_ColumnPropNameInRow="Codigo_Alterno" msprop:Generator_ColumnPropNameInTable="Codigo_AlternoColumn" msprop:Generator_UserColumnName="Codigo Alterno" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Nivel" msprop:Generator_ColumnVarNameInTable="columnNivel" msprop:Generator_ColumnPropNameInRow="Nivel" msprop:Generator_ColumnPropNameInTable="NivelColumn" msprop:Generator_UserColumnName="Nivel" type="xs:int" minOccurs="0" />
+              <xs:element name="Nombre_x0020_Producto" msprop:Generator_ColumnVarNameInTable="columnNombre_Producto" msprop:Generator_ColumnPropNameInRow="Nombre_Producto" msprop:Generator_ColumnPropNameInTable="Nombre_ProductoColumn" msprop:Generator_UserColumnName="Nombre Producto" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Unidad_x0020_Medida" msprop:Generator_ColumnVarNameInTable="columnUnidad_Medida" msprop:Generator_ColumnPropNameInRow="Unidad_Medida" msprop:Generator_ColumnPropNameInTable="Unidad_MedidaColumn" msprop:Generator_UserColumnName="Unidad Medida" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="IdMarca" msprop:Generator_ColumnVarNameInTable="columnIdMarca" msprop:Generator_ColumnPropNameInRow="IdMarca" msprop:Generator_ColumnPropNameInTable="IdMarcaColumn" msprop:Generator_UserColumnName="IdMarca" type="xs:int" minOccurs="0" />
+              <xs:element name="Marca" msprop:Generator_ColumnVarNameInTable="columnMarca" msprop:Generator_ColumnPropNameInRow="Marca" msprop:Generator_ColumnPropNameInTable="MarcaColumn" msprop:Generator_UserColumnName="Marca" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="200" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Codigo_x0020_SAC" msprop:Generator_ColumnVarNameInTable="columnCodigo_SAC" msprop:Generator_ColumnPropNameInRow="Codigo_SAC" msprop:Generator_ColumnPropNameInTable="Codigo_SACColumn" msprop:Generator_UserColumnName="Codigo SAC" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="200" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="movimiento" msprop:Generator_ColumnVarNameInTable="columnmovimiento" msprop:Generator_ColumnPropNameInRow="movimiento" msprop:Generator_ColumnPropNameInTable="movimientoColumn" msprop:Generator_UserColumnName="movimiento" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Saldo_x0020_Inicial" msprop:Generator_ColumnVarNameInTable="columnSaldo_Inicial" msprop:Generator_ColumnPropNameInRow="Saldo_Inicial" msprop:Generator_ColumnPropNameInTable="Saldo_InicialColumn" msprop:Generator_UserColumnName="Saldo Inicial" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Entradas" msprop:Generator_ColumnVarNameInTable="columnEntradas" msprop:Generator_ColumnPropNameInRow="Entradas" msprop:Generator_ColumnPropNameInTable="EntradasColumn" msprop:Generator_UserColumnName="Entradas" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TrasladosMas" msprop:Generator_ColumnVarNameInTable="columnTrasladosMas" msprop:Generator_ColumnPropNameInRow="TrasladosMas" msprop:Generator_ColumnPropNameInTable="TrasladosMasColumn" msprop:Generator_UserColumnName="TrasladosMas" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Salidas" msprop:Generator_ColumnVarNameInTable="columnSalidas" msprop:Generator_ColumnPropNameInRow="Salidas" msprop:Generator_ColumnPropNameInTable="SalidasColumn" msprop:Generator_UserColumnName="Salidas" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TrasladosMen" msprop:Generator_ColumnVarNameInTable="columnTrasladosMen" msprop:Generator_ColumnPropNameInRow="TrasladosMen" msprop:Generator_ColumnPropNameInTable="TrasladosMenColumn" msprop:Generator_UserColumnName="TrasladosMen" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Ventas" msprop:Generator_ColumnVarNameInTable="columnVentas" msprop:Generator_ColumnPropNameInRow="Ventas" msprop:Generator_ColumnPropNameInTable="VentasColumn" msprop:Generator_UserColumnName="Ventas" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Existencia" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnExistencia" msprop:Generator_ColumnPropNameInRow="Existencia" msprop:Generator_ColumnPropNameInTable="ExistenciaColumn" msprop:Generator_UserColumnName="Existencia" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Saldo_x0020_Valor_x0020_Final" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnSaldo_Valor_Final" msprop:Generator_ColumnPropNameInRow="Saldo_Valor_Final" msprop:Generator_ColumnPropNameInTable="Saldo_Valor_FinalColumn" msprop:Generator_UserColumnName="Saldo Valor Final" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Costo_x0020_Promedio" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnCosto_Promedio" msprop:Generator_ColumnPropNameInRow="Costo_Promedio" msprop:Generator_ColumnPropNameInTable="Costo_PromedioColumn" msprop:Generator_UserColumnName="Costo Promedio" type="xs:decimal" minOccurs="0" />
+              <xs:element name="UnidadIngreso" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnUnidadIngreso" msprop:Generator_ColumnPropNameInRow="UnidadIngreso" msprop:Generator_ColumnPropNameInTable="UnidadIngresoColumn" msprop:Generator_UserColumnName="UnidadIngreso" type="xs:decimal" minOccurs="0" />
+              <xs:element name="UnidadSalida" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnUnidadSalida" msprop:Generator_ColumnPropNameInRow="UnidadSalida" msprop:Generator_ColumnPropNameInTable="UnidadSalidaColumn" msprop:Generator_UserColumnName="UnidadSalida" type="xs:decimal" minOccurs="0" />
+              <xs:element name="unidadSaldo" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnunidadSaldo" msprop:Generator_ColumnPropNameInRow="unidadSaldo" msprop:Generator_ColumnPropNameInTable="unidadSaldoColumn" msprop:Generator_UserColumnName="unidadSaldo" type="xs:decimal" minOccurs="0" />
+              <xs:element name="montoIngreso" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnmontoIngreso" msprop:Generator_ColumnPropNameInRow="montoIngreso" msprop:Generator_ColumnPropNameInTable="montoIngresoColumn" msprop:Generator_UserColumnName="montoIngreso" type="xs:decimal" minOccurs="0" />
+              <xs:element name="montoSalida" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnmontoSalida" msprop:Generator_ColumnPropNameInRow="montoSalida" msprop:Generator_ColumnPropNameInTable="montoSalidaColumn" msprop:Generator_UserColumnName="montoSalida" type="xs:decimal" minOccurs="0" />
+              <xs:element name="montoSaldo" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnmontoSaldo" msprop:Generator_ColumnPropNameInRow="montoSaldo" msprop:Generator_ColumnPropNameInTable="montoSaldoColumn" msprop:Generator_UserColumnName="montoSaldo" type="xs:decimal" minOccurs="0" />
+              <xs:element name="acumulado" msprop:Generator_ColumnVarNameInTable="columnacumulado" msprop:Generator_ColumnPropNameInRow="acumulado" msprop:Generator_ColumnPropNameInTable="acumuladoColumn" msprop:Generator_UserColumnName="acumulado" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="valuacion" msprop:Generator_TableClassName="valuacionDataTable" msprop:Generator_TableVarName="tablevaluacion" msprop:Generator_RowChangedName="valuacionRowChanged" msprop:Generator_TablePropName="valuacion" msprop:Generator_RowDeletingName="valuacionRowDeleting" msprop:Generator_RowChangingName="valuacionRowChanging" msprop:Generator_RowEvHandlerName="valuacionRowChangeEventHandler" msprop:Generator_RowDeletedName="valuacionRowDeleted" msprop:Generator_RowClassName="valuacionRow" msprop:Generator_UserTableName="valuacion" msprop:Generator_RowEvArgName="valuacionRowChangeEvent">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="IdBodega" msprop:Generator_ColumnVarNameInTable="columnIdBodega" msprop:Generator_ColumnPropNameInRow="IdBodega" msprop:Generator_ColumnPropNameInTable="IdBodegaColumn" msprop:Generator_UserColumnName="IdBodega" type="xs:int" />
+              <xs:element name="Bodega" msprop:Generator_ColumnVarNameInTable="columnBodega" msprop:Generator_ColumnPropNameInRow="Bodega" msprop:Generator_ColumnPropNameInTable="BodegaColumn" msprop:Generator_UserColumnName="Bodega" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="IdGrupo" msprop:Generator_ColumnVarNameInTable="columnIdGrupo" msprop:Generator_ColumnPropNameInRow="IdGrupo" msprop:Generator_ColumnPropNameInTable="IdGrupoColumn" msprop:Generator_UserColumnName="IdGrupo" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Grupo" msprop:Generator_ColumnVarNameInTable="columnGrupo" msprop:Generator_ColumnPropNameInRow="Grupo" msprop:Generator_ColumnPropNameInTable="GrupoColumn" msprop:Generator_UserColumnName="Grupo" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="IdSubGrupo" msprop:Generator_ColumnVarNameInTable="columnIdSubGrupo" msprop:Generator_ColumnPropNameInRow="IdSubGrupo" msprop:Generator_ColumnPropNameInTable="IdSubGrupoColumn" msprop:Generator_UserColumnName="IdSubGrupo" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="6" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="SubGrupo" msprop:Generator_ColumnVarNameInTable="columnSubGrupo" msprop:Generator_ColumnPropNameInRow="SubGrupo" msprop:Generator_ColumnPropNameInTable="SubGrupoColumn" msprop:Generator_UserColumnName="SubGrupo" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Id" msprop:Generator_ColumnVarNameInTable="columnId" msprop:Generator_ColumnPropNameInRow="Id" msprop:Generator_ColumnPropNameInTable="IdColumn" msprop:Generator_UserColumnName="Id">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Codigo_x0020_Alterno" msprop:Generator_ColumnVarNameInTable="columnCodigo_Alterno" msprop:Generator_ColumnPropNameInRow="Codigo_Alterno" msprop:Generator_ColumnPropNameInTable="Codigo_AlternoColumn" msprop:Generator_UserColumnName="Codigo Alterno" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Nivel" msprop:Generator_ColumnVarNameInTable="columnNivel" msprop:Generator_ColumnPropNameInRow="Nivel" msprop:Generator_ColumnPropNameInTable="NivelColumn" msprop:Generator_UserColumnName="Nivel" type="xs:int" minOccurs="0" />
+              <xs:element name="Nombre_x0020_Producto" msprop:Generator_ColumnVarNameInTable="columnNombre_Producto" msprop:Generator_ColumnPropNameInRow="Nombre_Producto" msprop:Generator_ColumnPropNameInTable="Nombre_ProductoColumn" msprop:Generator_UserColumnName="Nombre Producto" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Unidad_x0020_Medida" msprop:Generator_ColumnVarNameInTable="columnUnidad_Medida" msprop:Generator_ColumnPropNameInRow="Unidad_Medida" msprop:Generator_ColumnPropNameInTable="Unidad_MedidaColumn" msprop:Generator_UserColumnName="Unidad Medida" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="IdMarca" msprop:Generator_ColumnVarNameInTable="columnIdMarca" msprop:Generator_ColumnPropNameInRow="IdMarca" msprop:Generator_ColumnPropNameInTable="IdMarcaColumn" msprop:Generator_UserColumnName="IdMarca" type="xs:int" minOccurs="0" />
+              <xs:element name="Marca" msprop:Generator_ColumnVarNameInTable="columnMarca" msprop:Generator_ColumnPropNameInRow="Marca" msprop:Generator_ColumnPropNameInTable="MarcaColumn" msprop:Generator_UserColumnName="Marca" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="200" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Codigo_x0020_SAC" msprop:Generator_ColumnVarNameInTable="columnCodigo_SAC" msprop:Generator_ColumnPropNameInRow="Codigo_SAC" msprop:Generator_ColumnPropNameInTable="Codigo_SACColumn" msprop:Generator_UserColumnName="Codigo SAC" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="200" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Entradas" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnEntradas" msprop:Generator_ColumnPropNameInRow="Entradas" msprop:Generator_ColumnPropNameInTable="EntradasColumn" msprop:Generator_UserColumnName="Entradas" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Salidas" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnSalidas" msprop:Generator_ColumnPropNameInRow="Salidas" msprop:Generator_ColumnPropNameInTable="SalidasColumn" msprop:Generator_UserColumnName="Salidas" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TrasladosMas" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnTrasladosMas" msprop:Generator_ColumnPropNameInRow="TrasladosMas" msprop:Generator_ColumnPropNameInTable="TrasladosMasColumn" msprop:Generator_UserColumnName="TrasladosMas" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TrasladosMen" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnTrasladosMen" msprop:Generator_ColumnPropNameInRow="TrasladosMen" msprop:Generator_ColumnPropNameInTable="TrasladosMenColumn" msprop:Generator_UserColumnName="TrasladosMen" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Ventas" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnVentas" msprop:Generator_ColumnPropNameInRow="Ventas" msprop:Generator_ColumnPropNameInTable="VentasColumn" msprop:Generator_UserColumnName="Ventas" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Existencia" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnExistencia" msprop:Generator_ColumnPropNameInRow="Existencia" msprop:Generator_ColumnPropNameInTable="ExistenciaColumn" msprop:Generator_UserColumnName="Existencia" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Total_x0020_Córdoba" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnTotal_Córdoba" msprop:Generator_ColumnPropNameInRow="Total_Córdoba" msprop:Generator_ColumnPropNameInTable="Total_CórdobaColumn" msprop:Generator_UserColumnName="Total Córdoba" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Total_x0020_Dólar" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnTotal_Dólar" msprop:Generator_ColumnPropNameInRow="Total_Dólar" msprop:Generator_ColumnPropNameInTable="Total_DólarColumn" msprop:Generator_UserColumnName="Total Dólar" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Moneda_x0020_Factura" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnMoneda_Factura" msprop:Generator_ColumnPropNameInRow="Moneda_Factura" msprop:Generator_ColumnPropNameInTable="Moneda_FacturaColumn" msprop:Generator_UserColumnName="Moneda Factura" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="costo" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columncosto" msprop:Generator_ColumnPropNameInRow="costo" msprop:Generator_ColumnPropNameInTable="costoColumn" msprop:Generator_UserColumnName="costo" type="xs:decimal" minOccurs="0" />
+              <xs:element name="total" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columntotal" msprop:Generator_ColumnPropNameInRow="total" msprop:Generator_ColumnPropNameInTable="totalColumn" msprop:Generator_UserColumnName="total" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

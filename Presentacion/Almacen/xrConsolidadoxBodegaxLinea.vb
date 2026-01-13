@@ -1,0 +1,3 @@
+﻿Public Class xrConsolidadoxBodegaxLinea
+
+End Class

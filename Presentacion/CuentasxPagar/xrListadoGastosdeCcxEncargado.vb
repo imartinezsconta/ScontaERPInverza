@@ -1,0 +1,3 @@
+﻿Public Class xrListadoGastosdeCcxEncargado
+
+End Class

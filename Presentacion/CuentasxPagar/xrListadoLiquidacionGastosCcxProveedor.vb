@@ -1,0 +1,3 @@
+﻿Public Class xrListadoLiquidacionGastosCcxProveedor
+
+End Class

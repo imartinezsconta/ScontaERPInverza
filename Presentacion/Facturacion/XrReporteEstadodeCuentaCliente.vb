@@ -1,0 +1,3 @@
+﻿Public Class XrReporteEstadodeCuentaCliente
+
+End Class

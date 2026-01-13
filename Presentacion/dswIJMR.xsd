@@ -1,0 +1,179 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="dswIJMR" targetNamespace="http://tempuri.org/dswIJMR.xsd" xmlns:mstns="http://tempuri.org/dswIJMR.xsd" xmlns="http://tempuri.org/dswIJMR.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="MySettings" AppSettingsPropertyName="CentinelaMEcsw" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="CentinelaMEcsw (MySettings)" ParameterPrefix="@" PropertyReference="ApplicationSettings.CentinelaME.My.MySettings.GlobalReference.Default.CentinelaMEcsw" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="fImprimirDatosPrestamosxPlanillaTableAdapter" GeneratorDataComponentClassName="fImprimirDatosPrestamosxPlanillaTableAdapter" Name="fImprimirDatosPrestamosxPlanilla" UserDataComponentName="fImprimirDatosPrestamosxPlanillaTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="CentinelaMEcsw (MySettings)" DbObjectName="CentinelaME.dbo.fImprimirDatosPrestamosxPlanilla" DbObjectType="Function" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>SELECT * FROM dbo.fImprimirDatosPrestamosxPlanilla(6,35,'2020/11/01','2020/11/15',1,5)</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="IdEmpleado" DataSetColumn="IdEmpleado" />
+              <Mapping SourceColumn="Tipo Prestamo" DataSetColumn="Tipo Prestamo" />
+              <Mapping SourceColumn="Moneda" DataSetColumn="Moneda" />
+              <Mapping SourceColumn="Monto Total" DataSetColumn="Monto Total" />
+              <Mapping SourceColumn="Saldo Total" DataSetColumn="Saldo Total" />
+              <Mapping SourceColumn="Deduccion Total" DataSetColumn="Deduccion Total" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="fImprimirRecibosPlanillaTableAdapter" GeneratorDataComponentClassName="fImprimirRecibosPlanillaTableAdapter" Name="fImprimirRecibosPlanilla" UserDataComponentName="fImprimirRecibosPlanillaTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="CentinelaMEcsw (MySettings)" DbObjectName="CentinelaME.dbo.fImprimirRecibosPlanilla" DbObjectType="Function" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>SELECT * FROM [dbo].[fImprimirRecibosPlanilla](6,1,5)</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="id_empresa" DataSetColumn="id_empresa" />
+              <Mapping SourceColumn="IdNomina" DataSetColumn="IdNomina" />
+              <Mapping SourceColumn="IdPlanilla" DataSetColumn="IdPlanilla" />
+              <Mapping SourceColumn="Fecha Inicio" DataSetColumn="Fecha Inicio" />
+              <Mapping SourceColumn="Fecha Fin" DataSetColumn="Fecha Fin" />
+              <Mapping SourceColumn="IdEmpleado" DataSetColumn="IdEmpleado" />
+              <Mapping SourceColumn="Nombre Completo" DataSetColumn="Nombre Completo" />
+              <Mapping SourceColumn="No Cedula" DataSetColumn="No Cedula" />
+              <Mapping SourceColumn="No INSS" DataSetColumn="No INSS" />
+              <Mapping SourceColumn="IdPuesto" DataSetColumn="IdPuesto" />
+              <Mapping SourceColumn="Cargo" DataSetColumn="Cargo" />
+              <Mapping SourceColumn="Neto a Pagar" DataSetColumn="Neto a Pagar" />
+              <Mapping SourceColumn="Tipo Detalle" DataSetColumn="Tipo Detalle" />
+              <Mapping SourceColumn="Id" DataSetColumn="Id" />
+              <Mapping SourceColumn="Clasificacion" DataSetColumn="Clasificacion" />
+              <Mapping SourceColumn="Descripcion" DataSetColumn="Descripcion" />
+              <Mapping SourceColumn="Moneda" DataSetColumn="Moneda" />
+              <Mapping SourceColumn="Cantidad" DataSetColumn="Cantidad" />
+              <Mapping SourceColumn="Total" DataSetColumn="Total" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="dswIJMR" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="dswIJMR" msprop:Generator_UserDSName="dswIJMR">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="fImprimirDatosPrestamosxPlanilla" msprop:Generator_TableClassName="fImprimirDatosPrestamosxPlanillaDataTable" msprop:Generator_TableVarName="tablefImprimirDatosPrestamosxPlanilla" msprop:Generator_TablePropName="fImprimirDatosPrestamosxPlanilla" msprop:Generator_RowDeletingName="fImprimirDatosPrestamosxPlanillaRowDeleting" msprop:Generator_RowChangingName="fImprimirDatosPrestamosxPlanillaRowChanging" msprop:Generator_RowEvHandlerName="fImprimirDatosPrestamosxPlanillaRowChangeEventHandler" msprop:Generator_RowDeletedName="fImprimirDatosPrestamosxPlanillaRowDeleted" msprop:Generator_UserTableName="fImprimirDatosPrestamosxPlanilla" msprop:Generator_RowChangedName="fImprimirDatosPrestamosxPlanillaRowChanged" msprop:Generator_RowEvArgName="fImprimirDatosPrestamosxPlanillaRowChangeEvent" msprop:Generator_RowClassName="fImprimirDatosPrestamosxPlanillaRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="IdEmpleado" msprop:Generator_ColumnVarNameInTable="columnIdEmpleado" msprop:Generator_ColumnPropNameInRow="IdEmpleado" msprop:Generator_ColumnPropNameInTable="IdEmpleadoColumn" msprop:Generator_UserColumnName="IdEmpleado">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Tipo_x0020_Prestamo" msprop:Generator_ColumnVarNameInTable="columnTipo_Prestamo" msprop:Generator_ColumnPropNameInRow="Tipo_Prestamo" msprop:Generator_ColumnPropNameInTable="Tipo_PrestamoColumn" msprop:Generator_UserColumnName="Tipo Prestamo">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Moneda" msprop:Generator_ColumnVarNameInTable="columnMoneda" msprop:Generator_ColumnPropNameInRow="Moneda" msprop:Generator_ColumnPropNameInTable="MonedaColumn" msprop:Generator_UserColumnName="Moneda" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="5" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Monto_x0020_Total" msprop:Generator_ColumnVarNameInTable="columnMonto_Total" msprop:Generator_ColumnPropNameInRow="Monto_Total" msprop:Generator_ColumnPropNameInTable="Monto_TotalColumn" msprop:Generator_UserColumnName="Monto Total" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Saldo_x0020_Total" msprop:Generator_ColumnVarNameInTable="columnSaldo_Total" msprop:Generator_ColumnPropNameInRow="Saldo_Total" msprop:Generator_ColumnPropNameInTable="Saldo_TotalColumn" msprop:Generator_UserColumnName="Saldo Total" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Deduccion_x0020_Total" msprop:Generator_ColumnVarNameInTable="columnDeduccion_Total" msprop:Generator_ColumnPropNameInRow="Deduccion_Total" msprop:Generator_ColumnPropNameInTable="Deduccion_TotalColumn" msprop:Generator_UserColumnName="Deduccion Total" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="fImprimirRecibosPlanilla" msprop:Generator_TableClassName="fImprimirRecibosPlanillaDataTable" msprop:Generator_TableVarName="tablefImprimirRecibosPlanilla" msprop:Generator_RowChangedName="fImprimirRecibosPlanillaRowChanged" msprop:Generator_TablePropName="fImprimirRecibosPlanilla" msprop:Generator_RowDeletingName="fImprimirRecibosPlanillaRowDeleting" msprop:Generator_RowChangingName="fImprimirRecibosPlanillaRowChanging" msprop:Generator_RowEvHandlerName="fImprimirRecibosPlanillaRowChangeEventHandler" msprop:Generator_RowDeletedName="fImprimirRecibosPlanillaRowDeleted" msprop:Generator_RowClassName="fImprimirRecibosPlanillaRow" msprop:Generator_UserTableName="fImprimirRecibosPlanilla" msprop:Generator_RowEvArgName="fImprimirRecibosPlanillaRowChangeEvent">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="id_empresa" msprop:Generator_ColumnVarNameInTable="columnid_empresa" msprop:Generator_ColumnPropNameInRow="id_empresa" msprop:Generator_ColumnPropNameInTable="id_empresaColumn" msprop:Generator_UserColumnName="id_empresa" type="xs:int" />
+              <xs:element name="IdNomina" msprop:Generator_ColumnVarNameInTable="columnIdNomina" msprop:Generator_ColumnPropNameInRow="IdNomina" msprop:Generator_ColumnPropNameInTable="IdNominaColumn" msprop:Generator_UserColumnName="IdNomina" type="xs:int" />
+              <xs:element name="IdPlanilla" msprop:Generator_ColumnVarNameInTable="columnIdPlanilla" msprop:Generator_ColumnPropNameInRow="IdPlanilla" msprop:Generator_ColumnPropNameInTable="IdPlanillaColumn" msprop:Generator_UserColumnName="IdPlanilla" type="xs:int" />
+              <xs:element name="Fecha_x0020_Inicio" msprop:Generator_ColumnVarNameInTable="columnFecha_Inicio" msprop:Generator_ColumnPropNameInRow="Fecha_Inicio" msprop:Generator_ColumnPropNameInTable="Fecha_InicioColumn" msprop:Generator_UserColumnName="Fecha Inicio" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="Fecha_x0020_Fin" msprop:Generator_ColumnVarNameInTable="columnFecha_Fin" msprop:Generator_ColumnPropNameInRow="Fecha_Fin" msprop:Generator_ColumnPropNameInTable="Fecha_FinColumn" msprop:Generator_UserColumnName="Fecha Fin" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="IdEmpleado" msprop:Generator_ColumnVarNameInTable="columnIdEmpleado" msprop:Generator_ColumnPropNameInRow="IdEmpleado" msprop:Generator_ColumnPropNameInTable="IdEmpleadoColumn" msprop:Generator_UserColumnName="IdEmpleado" type="xs:int" />
+              <xs:element name="Nombre_x0020_Completo" msprop:Generator_ColumnVarNameInTable="columnNombre_Completo" msprop:Generator_ColumnPropNameInRow="Nombre_Completo" msprop:Generator_ColumnPropNameInTable="Nombre_CompletoColumn" msprop:Generator_UserColumnName="Nombre Completo">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="201" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="No_x0020_Cedula" msprop:Generator_ColumnVarNameInTable="columnNo_Cedula" msprop:Generator_ColumnPropNameInRow="No_Cedula" msprop:Generator_ColumnPropNameInTable="No_CedulaColumn" msprop:Generator_UserColumnName="No Cedula" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="16" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="No_x0020_INSS" msprop:Generator_ColumnVarNameInTable="columnNo_INSS" msprop:Generator_ColumnPropNameInRow="No_INSS" msprop:Generator_ColumnPropNameInTable="No_INSSColumn" msprop:Generator_UserColumnName="No INSS" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="15" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="IdPuesto" msprop:Generator_ColumnVarNameInTable="columnIdPuesto" msprop:Generator_ColumnPropNameInRow="IdPuesto" msprop:Generator_ColumnPropNameInTable="IdPuestoColumn" msprop:Generator_UserColumnName="IdPuesto" type="xs:int" />
+              <xs:element name="Cargo" msprop:Generator_ColumnVarNameInTable="columnCargo" msprop:Generator_ColumnPropNameInRow="Cargo" msprop:Generator_ColumnPropNameInTable="CargoColumn" msprop:Generator_UserColumnName="Cargo" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="250" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Neto_x0020_a_x0020_Pagar" msprop:Generator_ColumnVarNameInTable="columnNeto_a_Pagar" msprop:Generator_ColumnPropNameInRow="Neto_a_Pagar" msprop:Generator_ColumnPropNameInTable="Neto_a_PagarColumn" msprop:Generator_UserColumnName="Neto a Pagar" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Tipo_x0020_Detalle" msprop:Generator_ColumnVarNameInTable="columnTipo_Detalle" msprop:Generator_ColumnPropNameInRow="Tipo_Detalle" msprop:Generator_ColumnPropNameInTable="Tipo_DetalleColumn" msprop:Generator_UserColumnName="Tipo Detalle">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="13" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Id" msprop:Generator_ColumnVarNameInTable="columnId" msprop:Generator_ColumnPropNameInRow="Id" msprop:Generator_ColumnPropNameInTable="IdColumn" msprop:Generator_UserColumnName="Id" type="xs:int" />
+              <xs:element name="Clasificacion" msprop:Generator_ColumnVarNameInTable="columnClasificacion" msprop:Generator_ColumnPropNameInRow="Clasificacion" msprop:Generator_ColumnPropNameInTable="ClasificacionColumn" msprop:Generator_UserColumnName="Clasificacion" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Descripcion" msprop:Generator_ColumnVarNameInTable="columnDescripcion" msprop:Generator_ColumnPropNameInRow="Descripcion" msprop:Generator_ColumnPropNameInTable="DescripcionColumn" msprop:Generator_UserColumnName="Descripcion">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Moneda" msprop:Generator_ColumnVarNameInTable="columnMoneda" msprop:Generator_ColumnPropNameInRow="Moneda" msprop:Generator_ColumnPropNameInTable="MonedaColumn" msprop:Generator_UserColumnName="Moneda">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Cantidad" msprop:Generator_ColumnVarNameInTable="columnCantidad" msprop:Generator_ColumnPropNameInRow="Cantidad" msprop:Generator_ColumnPropNameInTable="CantidadColumn" msprop:Generator_UserColumnName="Cantidad" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Total" msprop:Generator_ColumnVarNameInTable="columnTotal" msprop:Generator_ColumnPropNameInRow="Total" msprop:Generator_ColumnPropNameInTable="TotalColumn" msprop:Generator_UserColumnName="Total" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

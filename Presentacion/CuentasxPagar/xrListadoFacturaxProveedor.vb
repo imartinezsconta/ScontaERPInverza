@@ -1,0 +1,3 @@
+﻿Public Class xrListadoFacturaxProveedor
+
+End Class

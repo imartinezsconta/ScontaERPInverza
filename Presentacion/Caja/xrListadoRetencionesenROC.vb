@@ -1,0 +1,3 @@
+﻿Public Class xrListadoRetencionesenROC
+
+End Class

@@ -1,0 +1,3 @@
+﻿Public Class xrValuacionInventarioAFecha
+
+End Class

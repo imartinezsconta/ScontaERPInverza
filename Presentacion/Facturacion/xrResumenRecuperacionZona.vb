@@ -1,0 +1,3 @@
+﻿Public Class xrResumenRecuperacionZona
+
+End Class

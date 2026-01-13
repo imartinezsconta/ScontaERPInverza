@@ -1,0 +1,3 @@
+﻿Public Class xrEstadoResultadoCCTasaPromedio
+
+End Class

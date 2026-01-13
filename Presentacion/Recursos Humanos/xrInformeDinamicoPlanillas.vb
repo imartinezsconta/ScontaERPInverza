@@ -1,0 +1,3 @@
+﻿Public Class xrInformeDinamicoPlanillas
+
+End Class

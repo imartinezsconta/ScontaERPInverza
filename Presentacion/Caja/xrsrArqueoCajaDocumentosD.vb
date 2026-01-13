@@ -1,0 +1,3 @@
+﻿Public Class xrsrArqueoCajaDocumentosD
+
+End Class

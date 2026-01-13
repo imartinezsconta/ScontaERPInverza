@@ -1,0 +1,3 @@
+﻿Public Class xrDetallePrestamosxPlanilla
+
+End Class
