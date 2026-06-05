@@ -151,8 +151,6 @@ Partial Public Class xfCargaMasivaVacaciones
                                     SELECT @IdNomina = dc.IdNomina
                                     FROM dhColaborador AS dc
                                     WHERE dc.id_empresa = @IdEmpresa AND dc.IdEmpleado = @IdEmpleado
-
-                                    DELETE FROM dhColaboradorDetalleVacacionesHistorico WHERE id_empresa = @IdEmpresa AND IdEmpleado = @IdEmpleado AND Fecha <= @Fecha
                                     
                                     INSERT INTO [dbo].[dhColaboradorDetalleVacacionesHistorico]
                                         ([id_empresa]
@@ -175,8 +173,8 @@ Partial Public Class xfCargaMasivaVacaciones
                                         ,{2}
                                         ,@IdNomina
                                         ,IdPlanilla
-                                        ,'{1}'
                                         ,[Fecha]
+                                        ,'{1}'
                                         ,[Movimiento]
                                         ,[Acumular]
                                         ,[Disminuir]
@@ -276,171 +274,155 @@ Partial Public Class xfCargaMasivaVacaciones
                             gvRegistros.GetRowCellValue(i, "Dias Vacaciones"),
                             i,
                             dd.Tables(0).Rows(0).Item(0)))
+                            'objnFG.EjecutarComando(String.Format("
+                            '    Declare @Error NVARCHAR(4000)
+
+                            '    BEGIN TRAN
+                            '    BEGIN TRY
+                            '        DECLARE @SaldoAnterior		NUMERIC(18,4),
+                            '          @IdNomina			INT,
+                            '          @IdEmpresa			INT	= {0},
+                            '          @Fecha				DATE = '{1}',
+                            '          @IdEmpleado			INT = {2},
+                            '          @uc					VARCHAR(50),
+                            '          @NuevoSaldo			NUMERIC(18,4) = {3},
+                            '                @IdPlanilla         INT = {5},
+                            '                @i                  INT = {4};
+
+                            '        SELECT @IdNomina = dc.IdNomina
+                            '        FROM dhColaborador AS dc
+                            '        WHERE dc.id_empresa = @IdEmpresa AND dc.IdEmpleado = @IdEmpleado
+
+                            '        DELETE FROM dhColaboradorDetalleVacacionesHistorico WHERE id_empresa = @IdEmpresa AND IdEmpleado = @IdEmpleado AND Fecha <= @Fecha
+
+                            '        INSERT INTO [dbo].[dhColaboradorDetalleVacacionesHistorico]
+                            '            ([id_empresa]
+                            '            ,[IdEmpleado]
+                            '            ,[IdNomina]
+                            '            ,[IdPlanilla]
+                            '            ,[Fecha Carga]
+                            '            ,[Fecha]
+                            '            ,[Movimiento]
+                            '            ,[Acumular]
+                            '            ,[Disminuir]
+                            '            ,[Referencia]
+                            '            ,[Comentarios]
+                            '            ,[uc]
+                            '            ,[um]
+                            '            ,[fc]
+                            '            ,[fm])
+                            '        SELECT
+                            '            id_empresa
+                            '            ,{2}
+                            '            ,@IdNomina
+                            '            ,IdPlanilla
+                            '            ,[Fecha]
+                            '            ,'{1}'
+                            '            ,[Movimiento]
+                            '            ,[Acumular]
+                            '            ,[Disminuir]
+                            '            ,[Referencia]
+                            '            ,[Comentarios]
+                            '            ,[uc]
+                            '            ,[um]
+                            '            ,[fc]
+                            '            ,[fm]
+                            '        FROM [dbo].[dhColaboradorDetalleVacaciones]
+                            '        WHERE id_empresa = {0} And
+                            '        IdEmpleado = {2} And Fecha <= '{1}';
+
+                            '        SELECT @SaldoAnterior  = COALESCE(SUM(dcdv.Acumular - Disminuir),0)
+                            '        FROM dhColaboradorDetalleVacaciones AS dcdv 
+                            '        WHERE dcdv.id_empresa = @IdEmpresa AND dcdv.IdEmpleado = @IdEmpleado
+                            '        AND dcdv.Fecha <= @Fecha
+
+                            '        --SELECT @SaldoAnterior
+                            '        SET @SaldoAnterior = 0;
+
+                            '        IF NOT EXISTS	(
+                            '             SELECT	dcdv.IdPlanilla
+                            '             FROM dhColaboradorDetalleVacaciones AS dcdv
+                            '             WHERE dcdv.id_empresa = @IdEmpresa AND dcdv.IdEmpleado = @IdEmpleado
+                            '             AND dcdv.Fecha = @Fecha AND dcdv.IdPlanilla = @IdPlanilla
+                            '        )
+                            '        BEGIN
+                            '         INSERT INTO dhColaboradorDetalleVacaciones
+                            '         (
+                            '          id_empresa,
+                            '          IdEmpleado,
+                            '          IdNomina,
+                            '          IdPlanilla,
+                            '          Fecha,
+                            '          Movimiento,
+                            '          Acumular,
+                            '          Disminuir,
+                            '          Referencia,
+                            '          Comentarios,
+                            '          uc,
+                            '          um,
+                            '          fc, 
+                            '          fm
+                            '         )
+                            '         VALUES
+                            '         (
+                            '          @IdEmpresa,
+                            '          @IdEmpleado,
+                            '          @IdNomina,
+                            '          @IdPlanilla,
+                            '          @Fecha,
+                            '          'I',
+                            '          (IIF(@SaldoAnterior > 0,0,@SaldoAnterior) + @NuevoSaldo),
+                            '          IIF(@SaldoAnterior < 0,0,@SaldoAnterior),
+                            '          'CARGA DE SALDO INICIAL',
+                            '          'CARGA DE SALDO INICIAL',
+                            '          @uc,
+                            '          NULL,
+                            '          GETDATE(),
+                            '          NULL
+                            '         )
+                            '        END
+                            '        ELSE
+                            '        BEGIN
+                            '         UPDATE dhColaboradorDetalleVacaciones
+                            '         SET
+                            '             Acumular = IIF(@SaldoAnterior > 0,0,@SaldoAnterior) + @NuevoSaldo,
+                            '             Disminuir = IIF(@SaldoAnterior < 0,0,@SaldoAnterior),
+                            '             um = @uc,
+                            '             fm = GETDATE()
+                            '         WHERE id_empresa = @IdEmpresa AND IdNomina = @IdNomina
+                            '         AND IdPlanilla = @IdPlanilla AND IdEmpleado = @IdEmpleado AND 
+                            '         Fecha = @Fecha
+                            '        END
+
+
+                            '        UPDATE dhColaborador
+                            '        SET
+                            '            [Dias Vacaciones] = {3}
+                            '        WHERE id_empresa = {0} And IdEmpleado = {2};
+
+                            '        DELETE FROM [dbo].[dhColaboradorDetalleVacaciones]
+                            '        WHERE id_empresa = {0} And IdEmpleado = {2}
+                            '        AND Fecha <= '{1}' And Movimiento <> 'I';
+
+                            '        COMMIT TRAN
+                            '    END TRY
+                            '    BEGIN CATCH
+                            '        SET @Error = Error_Message()
+                            '        RAISERROR(@Error,16,1)
+                            '        ROLLBACK TRAN
+                            '    END CATCH
+                            '", IdEmpresa,
+                            'Fecha,
+                            'gvRegistros.GetRowCellValue(i, "IdEmpleado"),
+                            'gvRegistros.GetRowCellValue(i, "Dias Vacaciones"),
+                            'i,
+                            'dd.Tables(0).Rows(0).Item(0)))
                         Next i
 
                         MsgBox("Aplicación masiva de vacaciones realizada satisfactoriamente", vbOKOnly, "Felicidades")
                     Catch ex As Exception
                         MsgBox(ex.Message)
                     End Try
-                    'Try
-                    '    Dim Fecha As Date
-
-                    '    If deFIC.EditValue = vbNullString Then
-                    '        MsgBox("Debe seleccionar una fecha válida para poder continuar", vbOKOnly, "Advertencia")
-                    '        Exit Sub
-                    '    End If
-
-                    '    Fecha = Format(deFIC.EditValue, "yyyy/MM/dd")
-
-                    '    For i = 0 To gvRegistros.DataRowCount - 1
-                    '        objnFG.EjecutarComando(String.Format("
-                    '            Declare @Error NVARCHAR(4000)
-
-                    '            BEGIN TRAN
-                    '            BEGIN TRY
-                    '                INSERT INTO [dbo].[dhColaboradorDetalleVacacionesHistorico]
-                    '                    ([id_empresa]
-                    '                    ,[IdEmpleado]
-                    '                    ,[IdNomina]
-                    '                    ,[IdPlanilla]
-                    '                    ,[Fecha Carga]
-                    '                    ,[Fecha]
-                    '                    ,[Movimiento]
-                    '                    ,[Acumular]
-                    '                    ,[Disminuir]
-                    '                    ,[Referencia]
-                    '                    ,[Comentarios]
-                    '                    ,[uc]
-                    '                    ,[um]
-                    '                    ,[fc]
-                    '                    ,[fm])
-                    '                SELECT
-                    '                    id_empresa
-                    '                    ,[IdEmpleado]
-                    '                    ,[IdNomina]
-                    '                    ,[IdPlanilla]
-                    '                    ,'{1}'
-                    '                    ,[Fecha]
-                    '                    ,[Movimiento]
-                    '                    ,[Acumular]
-                    '                    ,[Disminuir]
-                    '                    ,[Referencia]
-                    '                    ,[Comentarios]
-                    '                    ,[uc]
-                    '                    ,[um]
-                    '                    ,[fc]
-                    '                    ,[fm]
-                    '                FROM [dbo].[dhColaboradorDetalleVacaciones]
-                    '                WHERE id_empresa = {0} And
-                    '                IdEmpleado = {2} And Fecha <= '{1}';
-
-                    '                DECLARE @SaldoAnterior		NUMERIC(18,4),
-                          '                  @IdNomina			INT,
-                          '                  @IdEmpresa			INT	= {0},
-                          '                  @Fecha				DATE = '{1}',
-                          '                  @IdEmpleado			INT = {2},
-                          '                  @uc					VARCHAR(50),
-                          '                  @NuevoSaldo			NUMERIC(18,4) = {3},
-                    '                        @IdPlanilla         INT;
-
-                    '                SELECT @IdPlanilla = COALESCE(MAX(dcdv.IdPlanilla),0) - 1
-                    '                FROM dhColaboradorDetalleVacaciones AS dcdv
-                    '                WHERE dcdv.id_empresa = @IdEmpresa AND dcdv.IdPlanilla < 0
-
-                    '                SELECT @SaldoAnterior  = COALESCE(SUM(dcdv.Acumular - Disminuir),0)
-                    '                FROM dhColaboradorDetalleVacaciones AS dcdv 
-                    '                WHERE dcdv.id_empresa = @IdEmpresa AND dcdv.IdEmpleado = @IdEmpleado
-                    '                AND dcdv.Fecha <= @Fecha
-
-                    '                SELECT @IdNomina = dc.IdNomina
-                    '                FROM dhColaborador AS dc
-                    '                WHERE dc.id_empresa = @IdEmpresa AND dc.IdEmpleado = @IdEmpleado
-
-                    '                --SELECT @SaldoAnterior
-                    '                SET @SaldoAnterior = 0;
-
-                    '                IF NOT EXISTS	(
-                                   '                     SELECT	dcdv.IdPlanilla
-                                   '                     FROM dhColaboradorDetalleVacaciones AS dcdv
-                                   '                     WHERE dcdv.id_empresa = @IdEmpresa AND dcdv.IdEmpleado = @IdEmpleado
-                                   '                     AND dcdv.Fecha = @Fecha AND dcdv.IdPlanilla = @IdPlanilla
-                    '                )
-                    '                BEGIN
-                       '                 INSERT INTO dhColaboradorDetalleVacaciones
-                       '                 (
-                          '                  id_empresa,
-                          '                  IdEmpleado,
-                          '                  IdNomina,
-                          '                  IdPlanilla,
-                          '                  Fecha,
-                          '                  Movimiento,
-                          '                  Acumular,
-                          '                  Disminuir,
-                          '                  Referencia,
-                          '                  Comentarios,
-                          '                  uc,
-                          '                  um,
-                          '                  fc, 
-                          '                  fm
-                       '                 )
-                       '                 VALUES
-                       '                 (
-                          '                  @IdEmpresa,
-                          '                  @IdEmpleado,
-                          '                  @IdNomina,
-                          '                  @IdPlanilla,
-                          '                  @Fecha,
-                          '                  'I',
-                          '                  (IIF(@SaldoAnterior > 0,0,@SaldoAnterior) + @NuevoSaldo),
-                          '                  IIF(@SaldoAnterior < 0,0,@SaldoAnterior),
-                          '                  'CARGA DE SALDO INICIAL',
-                          '                  'CARGA DE SALDO INICIAL',
-                          '                  @uc,
-                          '                  NULL,
-                          '                  GETDATE(),
-                          '                  NULL
-                       '                 )
-                    '                END
-                    '                ELSE
-                    '                BEGIN
-                       '                 UPDATE dhColaboradorDetalleVacaciones
-                       '                 SET
-                       '                     Acumular = IIF(@SaldoAnterior > 0,0,@SaldoAnterior) + @NuevoSaldo,
-                       '                     Disminuir = IIF(@SaldoAnterior < 0,0,@SaldoAnterior),
-                       '                     um = @uc,
-                       '                     fm = GETDATE()
-                       '                 WHERE id_empresa = @IdEmpresa AND IdNomina = @IdNomina
-                       '                 AND IdPlanilla = @IdPlanilla AND IdEmpleado = @IdEmpleado AND 
-                       '                 Fecha = @Fecha
-                    '                END
-
-
-                    '                UPDATE dhColaborador
-                    '                SET
-                    '                    [Dias Vacaciones] = {3}
-                    '                WHERE id_empresa = {0} And IdEmpleado = {2};
-
-                    '                DELETE FROM [dbo].[dhColaboradorDetalleVacaciones]
-                    '                WHERE id_empresa = {0} And IdEmpleado = {2}
-                    '                AND Fecha <= '{1}' And Movimiento <> 'I';
-
-                    '                COMMIT TRAN
-                    '            END TRY
-                    '            BEGIN CATCH
-                    '                SET @Error = Error_Message()
-                    '                RAISERROR(@Error,16,1)
-                    '                ROLLBACK TRAN
-                    '            END CATCH
-                    '        ", IdEmpresa,
-                    '            Fecha,
-                    '            gvRegistros.GetRowCellValue(i, "IdEmpleado"),
-                    '            gvRegistros.GetRowCellValue(i, "Dias Vacaciones")))
-                    '    Next i
-
-                    '    MsgBox("Aplicación masiva de vacaciones realizada satisfactoriamente", vbOKOnly, "Felicidades")
-                    'Catch ex As Exception
-                    '    MsgBox(ex.Message)
-                    'End Try
                 Case "Regresar"
                     Close()
             End Select

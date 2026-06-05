@@ -305,7 +305,11 @@ Partial Public Class xfAPxIngresos
         Dim ds As New DataSet
         Dim Fi As String = Year(deFecha.EditValue).ToString.PadLeft(4, "0") & "/" & Month(deFecha.EditValue).ToString.PadLeft(2, "0") & "/" & Microsoft.VisualBasic.Day(deFecha.EditValue).ToString.PadLeft(2, "0")
 
-        ds = objNegFG.Consultas(String.Format(" SELECT COALESCE(COUNT(*),0)												FROM dhPlanillas AS dp												WHERE dp.id_empresa = {0} AND 												dp.IdNomina = {1} AND ('{2}' BETWEEN dp.[Fecha Inicio] AND dp.[Fecha Fin])												AND dp.Aprobada = 1;", IdEmpresa,
+        ds = objNegFG.Consultas(String.Format(" SELECT COALESCE(COUNT(*),0)
+												FROM dhPlanillas AS dp
+												WHERE dp.id_empresa = {0} AND 
+												dp.IdNomina = {1} AND ('{2}' BETWEEN dp.[Fecha Inicio] AND dp.[Fecha Fin])
+												AND dp.Aprobada = 1;", IdEmpresa,
                                                                       glueEmp.GetSelectedDataRow("IdNomina"),
                                                                       Format(deFecha.EditValue, "yyyy/MM/dd")))
 

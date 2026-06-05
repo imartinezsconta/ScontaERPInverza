@@ -240,7 +240,7 @@ Partial Class xfInicioIntegrado
         Me.TileItem1.AppearanceItem.Normal.Options.UseFont = True
         Me.TileItem1.AppearanceItem.Normal.Options.UseForeColor = True
         Me.TileItem1.Checked = True
-        TileItemElement2.Text = "<br><size=9><br>INVERZA S.A.<br>Versión 7.0.0.191 - 16-12-2025"
+        TileItemElement2.Text = "<br><size=9><br>INVERZA S.A.<br>Versión 7.0.0.195 - 05-06-2026"
         TileItemElement2.TextAlignment = DevExpress.XtraEditors.TileItemContentAlignment.TopCenter
         Me.TileItem1.Elements.Add(TileItemElement2)
         Me.TileItem1.Id = 1

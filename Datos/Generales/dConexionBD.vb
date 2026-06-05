@@ -24,8 +24,11 @@ Public Class dConexionBD
                 'eCon.ServidorBD = "FERRETERIA-SOL"
                 'eCon.ServidorBD = "LAPTOP-K4M76UUM"
                 'eCon.PasswordBD = "Inverporsa%123"
-                'eCon.ServidorBD = "qwe"
-                'eCon.PasswordBD = "a123456."
+                eCon.ServidorBD = "qwe"
+                eCon.PasswordBD = "a123456."
+            Case "ALSKMAL"
+                eCon.ServidorBD = "qwe"
+                eCon.PasswordBD = "a123456."
             Case Else
                 eCon.ServidorBD = "192.168.1.254"
                 eCon.PasswordBD = "a123456."
